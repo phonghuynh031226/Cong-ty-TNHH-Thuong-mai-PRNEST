@@ -74,9 +74,11 @@ section{padding:84px 0}
 #phap-nhan::after{content:"";position:absolute;z-index:0;width:280px;height:280px;left:-150px;bottom:-160px;border-radius:50%;background:radial-gradient(circle,rgba(129,177,230,.12),transparent 70%);pointer-events:none}
 #phap-nhan .wrap{position:relative;z-index:1}
 .head{max-width:660px;margin-bottom:44px}
+.alt .head{max-width:880px}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:14px;color:#3769b4;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .eyebrow::before{content:"";width:24px;height:2px;border-radius:99px;background:var(--amber)}
 .head h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.alt .head h2{font-size:clamp(1.9rem,3.2vw,2.45rem)}
 .head p{margin-top:12px;color:var(--muted);font-size:1.05rem}
 .split{display:grid;grid-template-columns:1fr 1.15fr;gap:28px}
 .panel{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.97),rgba(244,248,255,.94));border:1px solid rgba(126,158,204,.28);border-radius:22px;padding:32px;box-shadow:0 22px 55px -42px rgba(18,41,79,.42);transition:transform .3s,box-shadow .3s}
@@ -99,10 +101,12 @@ section{padding:84px 0}
 .alt{background:var(--soft)}
 .alt .panel{background:var(--surface)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .3s,box-shadow .3s}
-.card:nth-child(2){border-top-color:var(--amber)}
-.card:nth-child(3){border-top-color:#1f9d78}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px -18px rgba(18,41,79,.45)}
+.card{position:relative;background:linear-gradient(150deg,#fff 0%,#f7faff 100%);border:1px solid rgba(126,158,204,.34);border-top:4px solid var(--blue);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 36px -30px rgba(18,41,79,.55);transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:nth-child(1){--card-color:var(--blue)}
+.card:nth-child(2){border-top-color:var(--amber);--card-color:#c9780b}
+.card:nth-child(3){border-top-color:#1f9d78;--card-color:#16795c}
+.card-index{position:absolute;top:24px;right:28px;color:var(--card-color);font-size:.78rem;font-weight:600;letter-spacing:.12em}
+.card:hover{transform:translateY(-6px);border-color:rgba(91,139,202,.38);box-shadow:0 22px 42px -22px rgba(18,41,79,.38)}
 .card:hover .ico{transform:scale(1.1) rotate(-6deg)}
 .card h3{font-size:1.35rem}
 .card>p{color:var(--muted)}
@@ -242,6 +246,7 @@ footer .facts ul{padding:0 0 22px}
     </div>
     <div class="cards">
       <article class="card rv">
+        <span class="card-index">01</span>
         <span class="ico"><i data-lucide="arrow-left-right"></i></span>
         <h3>Xuất nhập khẩu hai chiều</h3>
         <p>Kết nối giao thương xuyên biên giới thông suốt giữa Việt Nam và Bắc Âu.</p>
@@ -252,6 +257,7 @@ footer .facts ul{padding:0 0 22px}
         </ul>
       </article>
       <article class="card rv" style="--d:.1s">
+        <span class="card-index">02</span>
         <span class="ico" style="background:#fbeed9;color:#b8690a"><i data-lucide="megaphone"></i></span>
         <h3>Phát triển kênh phân phối</h3>
         <p>Đẩy nhanh tốc độ thâm nhập và phủ sóng sản phẩm tại Việt Nam.</p>
@@ -262,6 +268,7 @@ footer .facts ul{padding:0 0 22px}
         </ul>
       </article>
       <article class="card rv" style="--d:.2s">
+        <span class="card-index">03</span>
         <span class="ico" style="background:#dcf3ea;color:#16795c"><i data-lucide="badge-check"></i></span>
         <h3>Đại diện thương hiệu chính thức</h3>
         <p>Đảm nhận vai trò Đại diện thương mại hoặc Nhà phân phối chính thức.</p>
