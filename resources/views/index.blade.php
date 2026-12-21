@@ -146,9 +146,11 @@ section{padding:84px 0}
 .cbox a{text-decoration:none;display:flex;gap:9px;align-items:center;width:fit-content;max-width:100%;padding:8px 10px;border-radius:9px;color:var(--ink);transition:background .2s,color .2s}
 .cbox a i,.cbox a svg{width:17px;height:17px;color:#ffb23e;flex:none}
 .cbox a:hover{background:var(--soft);color:var(--blue)}
-footer{background:var(--navy2);color:#9fb0d4;font-size:.88rem;padding:22px 0}
-footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
-.fname{font:600 1.35rem var(--serif);color:#fff;margin-bottom:14px}
+footer{background:var(--bg);color:var(--muted);font-size:.88rem;padding:32px 0 22px}
+footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid rgba(20,33,61,.12);padding-top:18px}
+footer a{color:var(--ink);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--blue);text-decoration:underline}
+.fname{font:600 1.35rem var(--serif);color:var(--ink);margin-bottom:14px}
 footer .facts ul{padding:0 0 22px}
 
 /* motion */
