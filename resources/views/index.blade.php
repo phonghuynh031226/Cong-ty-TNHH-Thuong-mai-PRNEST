@@ -98,7 +98,7 @@ section{padding:84px 0}
 .adv article:hover .ico{background:var(--blue);color:#fff;transform:rotate(-6deg) scale(1.06)}
 .adv h4{margin:0 0 2px;font-size:1.02rem}
 .adv p{color:var(--muted);font-size:.95rem}
-.alt{background:var(--soft)}
+.alt{background:linear-gradient(180deg,#f3f7fc 0%,var(--soft) 220px,var(--soft) 100%)}
 .alt .panel{background:var(--surface)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{position:relative;background:linear-gradient(150deg,#fff 0%,#f7faff 100%);border:1px solid rgba(126,158,204,.34);border-top:4px solid var(--blue);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 36px -30px rgba(18,41,79,.55);transition:transform .3s,box-shadow .3s,border-color .3s}
