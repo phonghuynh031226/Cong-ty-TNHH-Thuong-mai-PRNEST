@@ -2,6 +2,18 @@
 
 Ứng dụng Laravel 13 với PHP 8.3+, Vite và Tailwind CSS 4. MySQL là cơ sở dữ liệu mặc định.
 
+## Ngôn ngữ và công nghệ
+
+- **PHP 8.3+** — ngôn ngữ phía máy chủ
+- **Laravel 13** — framework web PHP
+- **Blade** — template giao diện mặc định của Laravel
+- **JavaScript (ES modules)** — mã phía trình duyệt và cấu hình build
+- **Tailwind CSS 4** — CSS utility-first, tích hợp qua Vite
+- **Vite Plus / Vite** — build tài nguyên frontend
+- **MySQL 8.4** — cơ sở dữ liệu; có thể chạy local bằng Docker Compose
+- **Composer 2** — quản lý thư viện PHP
+- **Node.js và npm** — quản lý gói và build frontend
+
 ## Yêu cầu
 
 - PHP 8.3 trở lên và Composer 2
@@ -38,3 +50,7 @@ docker compose down
 ```
 
 Thông tin phát triển mặc định: database `prnest`, user `prnest`, password `prnest_local_password`, port `3306`. Hãy thay mật khẩu này trước khi dùng môi trường chia sẻ hoặc production.
+
+## Git
+
+Repo hiện dùng `main` làm nhánh chính. Nếu làm một mình, bạn có thể tiếp tục commit trực tiếp lên `main` để quy trình gọn. Tạo nhánh riêng như `feature/ten-tinh-nang` khi muốn thử thay đổi lớn, giữ `main` luôn ổn định, hoặc cần một điểm dễ quay lại; sau đó merge nhánh đó về `main` khi hoàn tất.
