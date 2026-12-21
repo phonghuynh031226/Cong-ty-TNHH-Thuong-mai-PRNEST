@@ -114,10 +114,10 @@ section{padding:84px 0}
 .checks li{display:flex;gap:10px;align-items:flex-start}
 .checks i,.checks svg{color:#1f9d78;margin-top:4px}
 .team{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.person{display:grid;grid-template-columns:minmax(170px,36%) minmax(0,1fr);grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.person{display:grid;grid-template-columns:minmax(190px,38%) minmax(0,1fr);grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .person .top{grid-column:2;grid-row:1;display:flex;align-items:center;gap:18px;padding:26px 28px;background:var(--navy);color:#fff}
 .person.two .top{background:#7a4a0c}
-.avatar{grid-column:1;grid-row:1/3;display:block;width:100%;height:100%;min-height:360px;border-radius:0;object-fit:cover;object-position:center 30%;background:rgba(255,255,255,.14);flex:none}
+.avatar{grid-column:1;grid-row:1/3;display:block;width:100%;height:100%;min-height:320px;border-radius:0;object-fit:cover;object-position:center 36%;background:rgba(255,255,255,.14);flex:none}
 .person .top h3{font-size:1.5rem}
 .person .top p{font-size:.92rem;color:#d3def7;margin-top:4px;line-height:1.45}
 .person .body{grid-column:2;grid-row:2;padding:26px 28px}
@@ -299,10 +299,6 @@ footer .facts ul{padding:0 0 22px}
             <li><i data-lucide="check"></i>Giàu kinh nghiệm đàm phán B2B và mở rộng kênh phân phối</li>
             <li><i data-lucide="check"></i>Trực tiếp xúc tiến thương mại và kết nối đối tác xuất nhập khẩu</li>
           </ul>
-          <div class="contact">
-            <a class="chip" href="tel:+84903145708"><i data-lucide="phone"></i>0903 145 708</a>
-            <a class="chip" href="mailto:filip.9694@gmail.com"><i data-lucide="mail"></i>filip.9694@gmail.com</a>
-          </div>
         </div>
       </article>
       <article class="person two rv" style="--d:.12s">
@@ -314,10 +310,6 @@ footer .facts ul{padding:0 0 22px}
             <li><i data-lucide="check"></i>Chịu trách nhiệm hoạch định chiến lược phát triển thị trường</li>
             <li><i data-lucide="check"></i>Phụ trách chăm sóc khách hàng cấp cao và đối tác chiến lược</li>
           </ul>
-          <div class="contact">
-            <a class="chip" href="tel:+46790144144"><i data-lucide="phone"></i>+46 790 144 144</a>
-            <a class="chip" href="mailto:sally.directcontact@gmail.com"><i data-lucide="mail"></i>sally.directcontact@gmail.com</a>
-          </div>
         </div>
       </article>
     </div>
