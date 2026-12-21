@@ -117,7 +117,7 @@ section{padding:84px 0}
 .person{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .person .top{display:flex;align-items:center;gap:18px;padding:26px 28px;background:var(--navy);color:#fff}
 .person.two .top{background:#7a4a0c}
-.avatar{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.14);font:600 1.5rem var(--serif);flex:none}
+.avatar{display:block;width:88px;height:88px;border-radius:14px;object-fit:cover;object-position:center 38%;background:rgba(255,255,255,.14);flex:none;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .person .top h3{font-size:1.5rem}
 .person .top p{font-size:.92rem;color:#d3def7;margin-top:4px;line-height:1.45}
 .person .body{padding:26px 28px}
@@ -291,7 +291,7 @@ footer .facts ul{padding:0 0 22px}
     </div>
     <div class="team">
       <article class="person rv">
-        <div class="top"><span class="avatar">FP</span><div><h3>Ông Filip Pham</h3><p>Giám đốc Thương mại (Thụy Điển &amp; khu vực Bắc Âu)</p></div></div>
+        <div class="top"><img class="avatar" src="{{ asset('images/team-filip.png') }}" alt="Ông Filip Pham"><div><h3>Ông Filip Pham</h3><p>Giám đốc Thương mại (Thụy Điển &amp; khu vực Bắc Âu)</p></div></div>
         <div class="body">
           <ul class="checks">
             <li><i data-lucide="check"></i>Phụ trách thị trường Thụy Điển và khu vực Bắc Âu tại PRNEST</li>
@@ -305,7 +305,7 @@ footer .facts ul{padding:0 0 22px}
         </div>
       </article>
       <article class="person two rv" style="--d:.12s">
-        <div class="top"><span class="avatar">ST</span><div><h3>Bà Sally Thi Jacobsen</h3><p>Giám đốc Chiến lược Thị trường &amp; Chăm sóc Khách hàng Cấp cao (Toàn cầu)</p></div></div>
+        <div class="top"><img class="avatar" src="{{ asset('images/team-sally.png') }}" alt="Bà Sally Thi Jacobsen"><div><h3>Bà Sally Thi Jacobsen</h3><p>Giám đốc Chiến lược Thị trường &amp; Chăm sóc Khách hàng Cấp cao (Toàn cầu)</p></div></div>
         <div class="body">
           <ul class="checks">
             <li><i data-lucide="check"></i>Phụ trách hoạt động toàn cầu tại PRNEST</li>
