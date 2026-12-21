@@ -131,7 +131,7 @@ section{padding:84px 0}
 .chip i,.chip svg{color:var(--blue)}
 
 /* closing */
-.closing{background:linear-gradient(180deg,var(--bg) 0px,#e2ebf8 28px,#9aafd0 62px,#3d5b87 96px,var(--navy) 136px,var(--navy) 100%);color:#fff;text-align:center}
+.closing{background:linear-gradient(180deg,var(--bg) 0px,var(--navy) 112px,var(--navy) 100%);color:#fff;text-align:center}
 .closing h2{font-size:clamp(1.8rem,3.8vw,2.8rem);max-width:22ch;margin-inline:auto}
 .closing .lead{margin:16px auto 0;max-width:56ch;color:#cdd9f3}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:42px auto 0;max-width:960px;text-align:left}
