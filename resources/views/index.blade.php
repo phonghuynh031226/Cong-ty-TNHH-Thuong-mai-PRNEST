@@ -42,7 +42,7 @@ p{margin:0}
 .hero-orbits span:nth-child(2){animation-delay:-3.3s}
 .hero-orbits span:nth-child(3){animation-delay:-6.6s}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 12%,transparent) 30%,color-mix(in srgb,var(--bg) 45%,transparent) 62%,color-mix(in srgb,var(--bg) 82%,transparent) 86%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:250px;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 10%,transparent) 28%,color-mix(in srgb,var(--bg) 42%,transparent) 58%,color-mix(in srgb,var(--bg) 78%,transparent) 84%,var(--bg) 100%)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none}
 .bname{text-transform:uppercase;letter-spacing:.06em;font-size:14px;line-height:1.3}
 .brand span.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--amber);color:var(--navy2)}
@@ -70,7 +70,7 @@ p{margin:0}
 
 /* sections */
 section{padding:84px 0}
-#phap-nhan{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(680px 440px at 88% 12%,rgba(195,220,250,.6),transparent 70%),radial-gradient(480px 340px at 4% 88%,rgba(255,255,255,.85),transparent 72%),linear-gradient(145deg,#f6f9ff 0%,#eaf2fc 54%,#f3f7fc 100%)}
+#phap-nhan{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,var(--bg) 0%,rgba(246,248,252,0) 210px),radial-gradient(680px 440px at 88% 12%,rgba(195,220,250,.6),transparent 70%),radial-gradient(480px 340px at 4% 88%,rgba(255,255,255,.85),transparent 72%),linear-gradient(145deg,#f6f9ff 0%,#eaf2fc 54%,#f3f7fc 100%)}
 #phap-nhan::before,#phap-nhan::after{content:"";position:absolute;z-index:0;border-radius:50%;pointer-events:none}
 #phap-nhan::before{width:520px;height:520px;right:-170px;top:-220px;border:1px solid rgba(73,125,185,.1);box-shadow:0 0 0 36px rgba(255,255,255,.2),0 0 0 86px rgba(102,156,216,.045)}
 #phap-nhan::after{width:280px;height:280px;left:-150px;bottom:-160px;background:radial-gradient(circle,rgba(129,177,230,.12),transparent 70%)}
