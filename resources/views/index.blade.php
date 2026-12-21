@@ -34,6 +34,8 @@ p{margin:0}
 
 /* hero */
 .hero{background:radial-gradient(900px 500px at 85% 20%,#d6e9ff 0%,transparent 60%),linear-gradient(135deg,#edf6ff 0%,#c9e0fb 100%);color:var(--navy2);position:relative;overflow:hidden}
+.world-dots{position:absolute;inset:0;width:100%;height:100%;opacity:.18;pointer-events:none;z-index:0}
+.hero>.wrap{position:relative;z-index:1}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 12%,transparent) 30%,color-mix(in srgb,var(--bg) 45%,transparent) 62%,color-mix(in srgb,var(--bg) 82%,transparent) 86%,var(--bg) 100%)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none}
@@ -142,6 +144,20 @@ footer .facts ul{padding:0 0 22px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol><symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20v3a3 3 0 0 1-5.33 1.9 3 3 0 0 1-4.67 0 3 3 0 0 1-4.67 0A3 3 0 0 1 2 10Z"/></symbol><symbol id="i-container" viewBox="0 0 24 24"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"/><path d="M10 21.9V14L2.1 9.1"/><path d="m10 14 11.9-6.9"/><path d="M14 19.8v-8.1"/><path d="M18 17.5V9.4"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol></defs></svg>
 <header class="hero" id="top">
+  <svg class="world-dots" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="world-dot-pattern" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.2" cy="2.2" r="1.35" fill="#386d9c"/></pattern></defs>
+    <g fill="url(#world-dot-pattern)">
+      <path d="M78 135 104 103 139 91 168 71 205 77 224 98 253 103 271 127 298 137 286 158 269 167 260 190 239 197 229 222 208 232 194 257 172 254 164 230 147 218 139 192 121 183 116 160 94 153Z"/>
+      <path d="M286 274 307 264 330 274 344 293 354 317 348 340 338 361 330 391 317 415 308 448 294 477 283 454 278 426 264 401 258 372 248 348 255 322 269 306Z"/>
+      <path d="M310 77 328 64 350 67 361 83 355 101 339 109 321 100Z"/>
+      <path d="M469 135 491 117 522 109 544 117 564 105 591 111 611 100 640 108 665 99 687 110 711 104 738 117 763 112 783 127 812 123 831 137 859 132 882 147 908 151 925 170 911 189 889 193 876 211 854 208 839 224 815 220 800 238 780 227 763 237 744 225 731 205 707 208 694 194 674 199 656 185 636 191 617 177 594 182 579 166 558 171 545 153 520 162 506 150 485 157Z"/>
+      <path d="M521 205 547 194 571 201 592 215 610 237 607 263 598 285 591 309 577 332 565 360 551 344 543 316 529 294 521 268 509 248 512 226Z"/>
+      <path d="M617 190 633 184 645 195 640 211 626 215Z"/>
+      <path d="M659 221 677 214 690 222 686 239 671 242Z"/>
+      <path d="M847 365 870 353 895 356 916 370 922 390 906 406 881 411 859 402 847 385Z"/>
+      <path d="M963 231 973 225 981 232 977 245 968 248Z"/>
+    </g>
+  </svg>
   <div class="wrap">
     <nav class="nav" aria-label="Điều hướng chính">
       <a class="brand" href="#top"><span class="mark"><i data-lucide="network"></i></span><span class="bname">Công ty TNHH Thương mại PRNEST</span></a>
@@ -350,9 +366,6 @@ function draw(T){
   rg.forEach(function(p){q=pr(p);var X=q[0],Y=q[1];if(q[2]<0){var m=Math.hypot(q[3],q[4])||1;X=C+R*q[3]/m;Y=C-R*q[4]/m}f?ctx.moveTo(X,Y):ctx.lineTo(X,Y);f=0});ctx.closePath()});
  g=ctx.createLinearGradient(C-R,C-R,C+R,C+R);g.addColorStop(0,'#7fcf8e');g.addColorStop(.5,'#3f9d68');g.addColorStop(1,'#2a7a5a');
  ctx.fillStyle=g;ctx.fill('evenodd');ctx.strokeStyle='rgba(230,255,240,.35)';ctx.lineWidth=.8*dpr;ctx.stroke();
- ctx.save();ctx.clip('evenodd');ctx.fillStyle='rgba(220,246,255,.78)';var dot=6*dpr;
- for(var yy=C-R;yy<=C+R;yy+=dot){for(var xx=C-R;xx<=C+R;xx+=dot){ctx.beginPath();ctx.arc(xx,yy,1.15*dpr,0,7);ctx.fill()}}
- ctx.restore();
  g=ctx.createRadialGradient(C-R*.4,C-R*.45,R*.05,C,C,R*1.02);g.addColorStop(0,'rgba(255,255,255,.14)');g.addColorStop(.45,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(2,8,24,.6)');
  ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
  g=ctx.createRadialGradient(C,C,R*.8,C,C,R);g.addColorStop(0,'rgba(120,175,255,0)');g.addColorStop(1,'rgba(130,185,255,.5)');
