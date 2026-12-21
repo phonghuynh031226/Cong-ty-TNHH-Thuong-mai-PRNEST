@@ -360,6 +360,9 @@ function pr(p){var cl=Math.cos(lo0*rad),sl=Math.sin(lo0*rad),x=p[0]*cl-p[2]*sl,z
 function vis(q){return q[2]>0||q[3]*q[3]+q[4]*q[4]>1}
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=wrap.clientWidth;cv.width=cv.height=Math.round(W*dpr);C=cv.width/2;R=C*.74;if(reduce)draw(6)}
 function line(f,w,col){ctx.lineWidth=w*dpr;ctx.strokeStyle=col;ctx.beginPath();var on=false;f(function(q,ok){if(ok){on?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);on=true}else on=false});ctx.stroke()}
+function horizon(a,b){var t=a[2]/(a[2]-b[2]),x=a[3]+(b[3]-a[3])*t,y=a[4]+(b[4]-a[4])*t,m=Math.hypot(x,y)||1;x/=m;y/=m;return[C+R*x,C-R*y,0,x,y]}
+function limbArc(path,from,to){var a=Math.atan2(from[1]-C,from[0]-C),b=Math.atan2(to[1]-C,to[0]-C),delta=Math.atan2(Math.sin(b-a),Math.cos(b-a)),steps=Math.max(2,Math.ceil(Math.abs(delta)*R/5));for(var k=1;k<=steps;k++){var angle=a+delta*k/steps;path.push([C+R*Math.cos(angle),C+R*Math.sin(angle)])}}
+function landRing(rg){var points=rg.map(pr),n=points.length,front=0,start=-1;for(var j=0;j<n;j++){if(points[j][2]>=0)front++;else if(start<0)start=j}if(!front)return;if(front===n){ctx.moveTo(points[0][0],points[0][1]);for(var j=1;j<n;j++)ctx.lineTo(points[j][0],points[j][1]);ctx.closePath();return}var path=null,entry=null;for(var j=1;j<=n;j++){var a=points[(start+j-1)%n],b=points[(start+j)%n];if(a[2]<0&&b[2]>=0){entry=horizon(a,b);path=[[entry[0],entry[1]],[b[0],b[1]]] }else if(a[2]>=0&&b[2]>=0){if(path)path.push([b[0],b[1]])}else if(a[2]>=0&&b[2]<0&&path){var exit=horizon(a,b);path.push([exit[0],exit[1]]);limbArc(path,exit,entry);ctx.moveTo(path[0][0],path[0][1]);for(var k=1;k<path.length;k++)ctx.lineTo(path[k][0],path[k][1]);ctx.closePath();path=null;entry=null}}}
 function draw(T){
  lo0=62+(reduce?0:22*Math.sin(T*.3))+off.lon;la0=30+off.lat;
  ctx.clearRect(0,0,cv.width,cv.height);
@@ -371,8 +374,7 @@ function draw(T){
  for(d=-60;d<=60;d+=30)line(function(e){for(var l=-180;l<=180;l+=4){q=pr(vec(d,l,1));e(q,q[2]>0)}},1,'rgba(190,215,255,.10)');
  for(d=-180;d<180;d+=30)line(function(e){for(var l=-90;l<=90;l+=4){q=pr(vec(l,d,1));e(q,q[2]>0)}},1,'rgba(157,184,242,.16)');
 
- ctx.beginPath();rings.forEach(function(rg){var mz=-1,i,f=1;rg.forEach(function(p){mz=Math.max(mz,pr(p)[2])});if(mz<=0)return;
-  rg.forEach(function(p){q=pr(p);var X=q[0],Y=q[1];if(q[2]<0){var m=Math.hypot(q[3],q[4])||1;X=C+R*q[3]/m;Y=C-R*q[4]/m}f?ctx.moveTo(X,Y):ctx.lineTo(X,Y);f=0});ctx.closePath()});
+ ctx.beginPath();rings.forEach(landRing);
  g=ctx.createLinearGradient(C-R,C-R,C+R,C+R);g.addColorStop(0,'#c5def2');g.addColorStop(.5,'#83afd0');g.addColorStop(1,'#4d789e');
  ctx.fillStyle=g;ctx.fill('evenodd');ctx.strokeStyle='rgba(235,247,255,.5)';ctx.lineWidth=.8*dpr;ctx.stroke();
  g=ctx.createRadialGradient(C-R*.4,C-R*.45,R*.05,C,C,R*1.02);g.addColorStop(0,'rgba(255,255,255,.14)');g.addColorStop(.45,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(2,8,24,.6)');
