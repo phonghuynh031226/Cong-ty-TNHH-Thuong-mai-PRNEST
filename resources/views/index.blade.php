@@ -169,8 +169,21 @@ section{padding:84px 0}
 @keyframes world-map-drift{from{transform:translate(10%,3%) scale(.9)}to{transform:translate(14%,7%) scale(.94)}}
 @keyframes hero-halo-breathe{0%,100%{opacity:.68;transform:translateY(-50%) scale(.985)}50%{opacity:1;transform:translateY(-50%) scale(1.035)}}
 @keyframes orbit-ripple{0%{transform:scale(.76);opacity:0}16%{opacity:.42}72%{opacity:.2}100%{transform:scale(1.32);opacity:0}}
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease,clip-path .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
+.js .hero .rv{transform:translateY(28px) scale(.975);transition-duration:.9s}
+.js #phap-nhan .rv{transform:translateX(-30px)}
+.js #phap-nhan .split>.panel:nth-child(2){transform:translateX(30px)}
+.js #nang-luc .rv{transform:perspective(900px) rotateX(8deg) translateY(28px);transform-origin:center bottom}
+.js #nang-luc .card:nth-of-type(2){transform:perspective(900px) rotateX(8deg) translateY(36px) scale(.97)}
+.js #nang-luc .card:nth-of-type(3){transform:perspective(900px) rotateX(8deg) translateY(44px) scale(.95)}
+.js #doi-ngu .rv{clip-path:inset(8% 0 12% 0 round 20px);transform:scale(.965) translateY(16px);transition-timing-function:cubic-bezier(.2,.75,.25,1)}
+.js #lien-he .rv{transform:translateX(34px) scale(.98);transition-duration:.8s}
+.js .pf .rv{transform:translateY(24px) rotateX(4deg);transform-origin:center top}
+.js #doi-ngu .rv.in{clip-path:inset(0 round 20px)}
+.js #phap-nhan .rv.in,.js #nang-luc .rv.in,.js #doi-ngu .rv.in,.js #lien-he .rv.in,.js .pf .rv.in{transform:none}
+.js .pf{opacity:0;transform:translateY(26px);clip-path:inset(8% 0 0);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),clip-path .8s ease}
+.js .pf.in{opacity:1;transform:none;clip-path:inset(0)}
 @media (max-width:900px){
   .hero-grid,.split,.team,.cards{grid-template-columns:1fr}
   #doi-ngu .head h2{white-space:normal}
@@ -180,7 +193,7 @@ section{padding:84px 0}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
+  .js .rv,.js .pf{opacity:1;transform:none;clip-path:none}
 }
 </style>
 </head>
@@ -460,7 +473,7 @@ wrap.addEventListener('pointermove',function(e){if(!drag)return;off.lon-=(e.clie
 if(!reduce)requestAnimationFrame(frame);
 })();
 (function(){
-  var els=document.querySelectorAll('.rv');
+  var els=document.querySelectorAll('.rv, .pf');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
   var io=new IntersectionObserver(function(en){
     en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
