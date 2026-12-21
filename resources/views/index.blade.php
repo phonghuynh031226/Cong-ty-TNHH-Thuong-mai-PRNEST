@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="{{ app()->getLocale() }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PRNEST – Hồ sơ năng lực & Thư ngỏ hợp tác thương mại 2026</title>
-<meta name="claude:search" content="Trang hồ sơ năng lực của Công ty TNHH Thương mại PRNEST, cầu nối thương mại giữa Việt Nam và Bắc Âu (Thụy Điển). Có thông tin pháp lý, năng lực xuất nhập khẩu, phân phối, đội ngũ đại diện và cách liên hệ. Giao diện xanh navy với hiệu ứng tuyến đường động. Tương tự company profile hoặc landing page doanh nghiệp.">
+<title>{{ __('Hồ sơ năng lực & Thư ngỏ hợp tác thương mại 2026') }}</title>
+<meta name="claude:search" content="{{ __('Trang hồ sơ năng lực của Công ty TNHH Thương mại PRNEST, cầu nối thương mại giữa Việt Nam và Bắc Âu (Thụy Điển). Có thông tin pháp lý, năng lực xuất nhập khẩu, phân phối, đội ngũ đại diện và cách liên hệ. Giao diện xanh navy với hiệu ứng tuyến đường động. Tương tự company profile hoặc landing page doanh nghiệp.') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -24,9 +24,10 @@
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(36,87,214,.16);color:var(--navy2)}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
-p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 .ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .ico .ic{width:1.3em;height:1.3em}
@@ -49,6 +50,10 @@ p{margin:0}
 .nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
 .nav ul a{display:block;padding:8px 14px;border-radius:99px;text-decoration:none;font-size:15.5px;color:#203b65;transition:background .2s,color .2s}
 .nav ul a:hover{background:rgba(18,41,79,.08);color:var(--navy2)}
+.lang-switch{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(18,41,79,.18);border-radius:999px;background:rgba(255,255,255,.45);backdrop-filter:blur(8px);flex:none}
+.lang-switch a{padding:5px 9px;border-radius:999px;color:#344b70;text-decoration:none;font-size:.72rem;font-weight:600;letter-spacing:.04em;line-height:1.2;transition:background .2s,color .2s}
+.lang-switch a:hover:not([aria-current="page"]){background:rgba(18,41,79,.08);color:var(--navy2)}
+.lang-switch a[aria-current="page"]{background:var(--navy);color:#fff}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:36px 0 120px}
 .hero h1{font-size:clamp(2.1rem,4.4vw,3.7rem);letter-spacing:-.01em}
 .hero h1 span{display:block;white-space:nowrap}
@@ -83,7 +88,7 @@ section{padding:84px 0}
 .alt .head h2{font-size:clamp(1.9rem,3.2vw,2.45rem)}
 .head p{margin-top:12px;color:var(--muted);font-size:1.05rem}
 .split{display:grid;grid-template-columns:1fr 1.15fr;gap:28px}
-.panel{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.97),rgba(244,248,255,.94));border:1px solid rgba(126,158,204,.28);border-radius:22px;padding:32px;box-shadow:0 22px 55px -42px rgba(18,41,79,.42);transition:transform .3s,box-shadow .3s}
+.panel{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(244,248,255,.9));backdrop-filter:blur(8px);border:1px solid rgba(126,158,204,.28);border-radius:22px;padding:32px;box-shadow:0 22px 55px -42px rgba(18,41,79,.42);transition:transform .3s,box-shadow .3s}
 .panel::before{content:"";position:absolute;top:0;left:32px;width:62px;height:4px;border-radius:0 0 99px 99px;background:linear-gradient(90deg,var(--blue),#89b5f1)}
 .panel:hover{transform:translateY(-3px);box-shadow:0 26px 58px -38px rgba(18,41,79,.38)}
 .panel h3{font-size:1.4rem;margin-bottom:20px}
@@ -105,7 +110,7 @@ section{padding:84px 0}
 #doi-ngu .head{max-width:none}
 #doi-ngu .head h2{font-size:clamp(1.8rem,3.1vw,2.45rem);white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{position:relative;background:linear-gradient(150deg,#fff 0%,#f7faff 100%);border:1px solid rgba(126,158,204,.34);border-top:4px solid var(--blue);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 36px -30px rgba(18,41,79,.55);transition:transform .3s,box-shadow .3s,border-color .3s}
+.card{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.96) 0%,rgba(247,250,255,.92) 100%);backdrop-filter:blur(8px);border:1px solid rgba(126,158,204,.34);border-top:4px solid var(--blue);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 36px -30px rgba(18,41,79,.55);transition:transform .3s,box-shadow .3s,border-color .3s}
 .card:nth-child(1){--card-color:var(--blue)}
 .card:nth-child(2){border-top-color:var(--amber);--card-color:#c9780b}
 .card:nth-child(3){border-top-color:#1f9d78;--card-color:#16795c}
@@ -114,13 +119,14 @@ section{padding:84px 0}
 .card:hover .ico{transform:scale(1.1) rotate(-6deg)}
 .card h3{font-size:1.35rem}
 .card>p{color:var(--muted)}
-.checks{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:.95rem}
+.checks{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:.95rem}
 .checks li{display:flex;gap:10px;align-items:flex-start}
 .checks i,.checks svg{color:#1f9d78;margin-top:4px}
 .team{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.person{display:grid;grid-template-columns:minmax(190px,38%) minmax(0,1fr);grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.person .top{grid-column:2;grid-row:1;display:flex;align-items:center;gap:18px;padding:26px 28px;background:var(--navy);color:#fff}
-.person.two .top{background:#7a4a0c}
+.person{display:grid;grid-template-columns:minmax(190px,38%) minmax(0,1fr);grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(18,41,79,.42);transition:transform .3s,box-shadow .3s}
+.person:hover{transform:translateY(-4px);box-shadow:0 24px 46px -28px rgba(18,41,79,.4)}
+.person .top{grid-column:2;grid-row:1;display:flex;align-items:center;gap:18px;padding:26px 28px;background:linear-gradient(135deg,#1b3b70 0%,var(--navy) 100%);color:#fff}
+.person.two .top{background:linear-gradient(135deg,#9a5d10 0%,#7a4a0c 100%)}
 .avatar{grid-column:1;grid-row:1/3;display:block;width:100%;height:100%;min-height:320px;border-radius:0;object-fit:cover;object-position:center 36%;background:rgba(255,255,255,.14);flex:none}
 .person .top h3{font-size:1.5rem}
 .person .top p{font-size:.92rem;color:#d3def7;margin-top:4px;line-height:1.45}
@@ -200,10 +206,18 @@ section{padding:84px 0}
 .js .pf.in{opacity:1;transform:none;clip-path:inset(0)}
 @media (max-width:900px){
   .hero-grid,.split,.team,.cards{grid-template-columns:1fr}
+  .hero-grid{padding:20px 0 72px}
   #doi-ngu .head h2{white-space:normal}
   .globe{width:min(100%,420px)}
   .nav ul{display:none}
   section{padding:60px 0}
+}
+@media (max-width:600px){
+  .hero h1 span{white-space:normal}
+  .person{grid-template-columns:1fr;grid-template-rows:260px auto auto}
+  .avatar{grid-column:1;grid-row:1;min-height:0;object-position:center 24%}
+  .person .top{grid-column:1;grid-row:2;padding:20px 22px}
+  .person .body{grid-column:1;grid-row:3;padding:20px 22px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -230,26 +244,30 @@ section{padding:84px 0}
   </svg>
   <div class="hero-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="wrap">
-    <nav class="nav" aria-label="Điều hướng chính">
+    <nav class="nav" aria-label="{{ __('Điều hướng chính') }}">
       <a class="brand" href="#top"><img class="logo" src="{{ asset('images/logo-prnest.png') }}" alt="PRNEST"><span class="bname">Công ty TNHH Thương mại PRNEST</span></a>
       <ul>
-        <li><a href="#phap-nhan">Pháp nhân</a></li>
-        <li><a href="#nang-luc">Năng lực</a></li>
-        <li><a href="#doi-ngu">Đội ngũ</a></li>
-        <li><a href="#lien-he">Liên hệ</a></li>
+        <li><a href="#phap-nhan">{{ __('Pháp nhân') }}</a></li>
+        <li><a href="#nang-luc">{{ __('Năng lực') }}</a></li>
+        <li><a href="#doi-ngu">{{ __('Đội ngũ') }}</a></li>
+        <li><a href="#lien-he">{{ __('Liên hệ') }}</a></li>
       </ul>
+      <div class="lang-switch" role="group" aria-label="{{ __('Chọn ngôn ngữ') }}">
+        <a href="{{ url('/?lang=vi') }}" lang="vi" @if(app()->isLocale('vi')) aria-current="page" @endif>VI</a>
+        <a href="{{ url('/?lang=en') }}" lang="en" @if(app()->isLocale('en')) aria-current="page" @endif>EN</a>
+      </div>
     </nav>
     <div class="hero-grid">
       <div>
-        <span class="tag rv"><i data-lucide="file-text"></i>Hồ sơ năng lực &amp; thư ngỏ hợp tác 2026</span>
-        <h1 class="rv" style="--d:.08s"><span>Cầu nối thương mại</span><span>Việt Nam – Bắc Âu</span></h1>
-        <p class="lead rv" style="--d:.16s">Xúc tiến giao thương hai chiều giữa Việt Nam và Thụy Điển, từ kết nối đối tác đến phân phối và thông quan.</p>
+        <span class="tag rv"><i data-lucide="file-text"></i>{{ __('Hồ sơ năng lực & thư ngỏ hợp tác 2026') }}</span>
+        <h1 class="rv" style="--d:.08s"><span>{{ __('Cầu nối thương mại') }}</span><span>{{ __('Việt Nam – Bắc Âu') }}</span></h1>
+        <p class="lead rv" style="--d:.16s">{{ __('Xúc tiến giao thương hai chiều giữa Việt Nam và Thụy Điển, từ kết nối đối tác đến phân phối và thông quan.') }}</p>
         <div class="cta rv" style="--d:.24s">
-          <a class="btn primary" href="#lien-he"><i data-lucide="send"></i>Trao đổi hợp tác</a>
-          <a class="btn ghost" href="#nang-luc"><i data-lucide="arrow-down"></i>Xem năng lực</a>
+          <a class="btn primary" href="#lien-he"><i data-lucide="send"></i>{{ __('Trao đổi hợp tác') }}</a>
+          <a class="btn ghost" href="#nang-luc"><i data-lucide="arrow-down"></i>{{ __('Xem năng lực') }}</a>
         </div>
       </div>
-      <div class="globe" role="img" aria-label="Địa cầu 3D với đường bay từ Việt Nam đến Thụy Điển"><canvas></canvas></div>
+      <div class="globe" role="img" aria-label="{{ __('Địa cầu 3D với đường bay từ Việt Nam đến Thụy Điển') }}"><canvas></canvas></div>
     </div>
   </div>
 </header>
@@ -303,28 +321,28 @@ section{padding:84px 0}
 <section id="phap-nhan">
   <div class="wrap">
     <div class="head rv">
-      <span class="eyebrow">01 · Hồ sơ doanh nghiệp</span>
-      <h2>Giới thiệu pháp nhân PRNEST</h2>
-      <p>Đối tác xúc tiến thương mại và phân phối uy tín tại Việt Nam.</p>
+      <span class="eyebrow">{{ __('01 · Hồ sơ doanh nghiệp') }}</span>
+      <h2>{{ __('Giới thiệu pháp nhân PRNEST') }}</h2>
+      <p>{{ __('Đối tác xúc tiến thương mại và phân phối uy tín tại Việt Nam.') }}</p>
     </div>
     <div class="split">
       <div class="panel rv">
-        <h3>Thông tin pháp lý</h3>
+        <h3>{{ __('Thông tin pháp lý') }}</h3>
         <dl class="legal" style="margin:0">
-          <div><span class="ico"><i data-lucide="building-2"></i></span><span><dt>Tên doanh nghiệp</dt><dd>Công ty TNHH Thương mại PRNEST</dd></span></div>
-          <div><span class="ico"><i data-lucide="hash"></i></span><span><dt>Mã số doanh nghiệp</dt><dd>0317266785</dd></span></div>
-          <div><span class="ico"><i data-lucide="map-pin"></i></span><span><dt>Trụ sở chính</dt><dd>610/60 Lê Đức Thọ, Phường An Hội Đông, TP. Hồ Chí Minh, Việt Nam</dd></span></div>
-          <div><span class="ico"><i data-lucide="phone"></i></span><span><dt>Điện thoại liên hệ</dt><dd>0934 389 416</dd></span></div>
-          <div><span class="ico"><i data-lucide="mail"></i></span><span><dt>Email chính thức</dt><dd>TMPRNEST@gmail.com</dd></span></div>
+          <div><span class="ico"><i data-lucide="building-2"></i></span><span><dt>{{ __('Tên doanh nghiệp') }}</dt><dd>Công ty TNHH Thương mại PRNEST</dd></span></div>
+          <div><span class="ico"><i data-lucide="hash"></i></span><span><dt>{{ __('Mã số doanh nghiệp') }}</dt><dd>0317266785</dd></span></div>
+          <div><span class="ico"><i data-lucide="map-pin"></i></span><span><dt>{{ __('Trụ sở chính') }}</dt><dd>{{ __('610/60 Lê Đức Thọ, Phường An Hội Đông, TP. Hồ Chí Minh, Việt Nam') }}</dd></span></div>
+          <div><span class="ico"><i data-lucide="phone"></i></span><span><dt>{{ __('Điện thoại liên hệ') }}</dt><dd>0934 389 416</dd></span></div>
+          <div><span class="ico"><i data-lucide="mail"></i></span><span><dt>{{ __('Email chính thức') }}</dt><dd>TMPRNEST@gmail.com</dd></span></div>
         </dl>
       </div>
       <div class="panel rv" style="--d:.12s">
-        <h3>Lợi thế chiến lược</h3>
+        <h3>{{ __('Lợi thế chiến lược') }}</h3>
         <div class="adv">
-          <article><span class="ico"><i data-lucide="arrow-left-right"></i></span><div><h4>Xuất nhập khẩu hai chiều</h4><p>Chuyên xúc tiến giao thương hai chiều giữa Việt Nam và Bắc Âu (Thụy Điển).</p></div></article>
-          <article><span class="ico"><i data-lucide="store"></i></span><div><h4>Mạng lưới phân phối</h4><p>Hệ thống phân phối rộng khắp, tiếp cận đa dạng phân khúc khách hàng.</p></div></article>
-          <article><span class="ico"><i data-lucide="container"></i></span><div><h4>Logistics trọn gói</h4><p>Xử lý trọn gói thủ tục nhập khẩu, thông quan và vận tải quốc tế.</p></div></article>
-          <article><span class="ico"><i data-lucide="handshake"></i></span><div><h4>Kinh nghiệm B2B</h4><p>Giàu kinh nghiệm đàm phán B2B quốc tế và phát triển đối tác chiến lược dài hạn.</p></div></article>
+          <article><span class="ico"><i data-lucide="arrow-left-right"></i></span><div><h4>{{ __('Xuất nhập khẩu hai chiều') }}</h4><p>{{ __('Chuyên xúc tiến giao thương hai chiều giữa Việt Nam và Bắc Âu (Thụy Điển).') }}</p></div></article>
+          <article><span class="ico"><i data-lucide="store"></i></span><div><h4>{{ __('Mạng lưới phân phối') }}</h4><p>{{ __('Hệ thống phân phối rộng khắp, tiếp cận đa dạng phân khúc khách hàng.') }}</p></div></article>
+          <article><span class="ico"><i data-lucide="container"></i></span><div><h4>{{ __('Logistics trọn gói') }}</h4><p>{{ __('Xử lý trọn gói thủ tục nhập khẩu, thông quan và vận tải quốc tế.') }}</p></div></article>
+          <article><span class="ico"><i data-lucide="handshake"></i></span><div><h4>{{ __('Kinh nghiệm B2B') }}</h4><p>{{ __('Giàu kinh nghiệm đàm phán B2B quốc tế và phát triển đối tác chiến lược dài hạn.') }}</p></div></article>
         </div>
       </div>
     </div>
@@ -334,42 +352,42 @@ section{padding:84px 0}
 <section id="nang-luc" class="alt">
   <div class="wrap">
     <div class="head rv">
-      <span class="eyebrow">02 · Năng lực hợp tác</span>
-      <h2>Năng lực cốt lõi và cam kết hợp tác</h2>
-      <p>Giải pháp toàn diện giúp đối tác quốc tế mở rộng thị trường Việt Nam.</p>
+      <span class="eyebrow">{{ __('02 · Năng lực hợp tác') }}</span>
+      <h2>{{ __('Năng lực cốt lõi và cam kết hợp tác') }}</h2>
+      <p>{{ __('Giải pháp toàn diện giúp đối tác quốc tế mở rộng thị trường Việt Nam.') }}</p>
     </div>
     <div class="cards">
       <article class="card rv">
         <span class="card-index">01</span>
         <span class="ico"><i data-lucide="arrow-left-right"></i></span>
-        <h3>Xuất nhập khẩu hai chiều</h3>
-        <p>Kết nối giao thương xuyên biên giới thông suốt giữa Việt Nam và Bắc Âu.</p>
+        <h3>{{ __('Xuất nhập khẩu hai chiều') }}</h3>
+        <p>{{ __('Kết nối giao thương xuyên biên giới thông suốt giữa Việt Nam và Bắc Âu.') }}</p>
         <ul class="checks">
-          <li><i data-lucide="check"></i>Kết nối Buyer quốc tế với nhà cung cấp uy tín tại Việt Nam</li>
-          <li><i data-lucide="check"></i>Xử lý trọn gói thủ tục nhập khẩu và thông quan hải quan</li>
-          <li><i data-lucide="check"></i>Quản lý chuỗi cung ứng và logistics đầu cuối</li>
+          <li><i data-lucide="check"></i>{{ __('Kết nối Buyer quốc tế với nhà cung cấp uy tín tại Việt Nam') }}</li>
+          <li><i data-lucide="check"></i>{{ __('Xử lý trọn gói thủ tục nhập khẩu và thông quan hải quan') }}</li>
+          <li><i data-lucide="check"></i>{{ __('Quản lý chuỗi cung ứng và logistics đầu cuối') }}</li>
         </ul>
       </article>
       <article class="card rv" style="--d:.1s">
         <span class="card-index">02</span>
         <span class="ico" style="background:#fbeed9;color:#b8690a"><i data-lucide="megaphone"></i></span>
-        <h3>Phát triển kênh phân phối</h3>
-        <p>Đẩy nhanh tốc độ thâm nhập và phủ sóng sản phẩm tại Việt Nam.</p>
+        <h3>{{ __('Phát triển kênh phân phối') }}</h3>
+        <p>{{ __('Đẩy nhanh tốc độ thâm nhập và phủ sóng sản phẩm tại Việt Nam.') }}</p>
         <ul class="checks">
-          <li><i data-lucide="check"></i>Chủ động giới thiệu, tiếp thị sản phẩm của đối tác</li>
-          <li><i data-lucide="check"></i>Tiếp cận chính xác nhóm khách hàng mục tiêu tiềm năng</li>
-          <li><i data-lucide="check"></i>Mở rộng hệ thống đại lý và kênh phân phối toàn quốc</li>
+          <li><i data-lucide="check"></i>{{ __('Chủ động giới thiệu, tiếp thị sản phẩm của đối tác') }}</li>
+          <li><i data-lucide="check"></i>{{ __('Tiếp cận chính xác nhóm khách hàng mục tiêu tiềm năng') }}</li>
+          <li><i data-lucide="check"></i>{{ __('Mở rộng hệ thống đại lý và kênh phân phối toàn quốc') }}</li>
         </ul>
       </article>
       <article class="card rv" style="--d:.2s">
         <span class="card-index">03</span>
         <span class="ico" style="background:#dcf3ea;color:#16795c"><i data-lucide="badge-check"></i></span>
-        <h3>Đại diện thương hiệu chính thức</h3>
-        <p>Đảm nhận vai trò Đại diện thương mại hoặc Nhà phân phối chính thức.</p>
+        <h3>{{ __('Đại diện thương hiệu chính thức') }}</h3>
+        <p>{{ __('Đảm nhận vai trò Đại diện thương mại hoặc Nhà phân phối chính thức.') }}</p>
         <ul class="checks">
-          <li><i data-lucide="check"></i>Đại diện thương hiệu chuyên nghiệp, minh bạch</li>
-          <li><i data-lucide="check"></i>Chăm sóc đối tác chiến lược tận tâm</li>
-          <li><i data-lucide="check"></i>Hướng tới tăng trưởng doanh số bền vững, lâu dài</li>
+          <li><i data-lucide="check"></i>{{ __('Đại diện thương hiệu chuyên nghiệp, minh bạch') }}</li>
+          <li><i data-lucide="check"></i>{{ __('Chăm sóc đối tác chiến lược tận tâm') }}</li>
+          <li><i data-lucide="check"></i>{{ __('Hướng tới tăng trưởng doanh số bền vững, lâu dài') }}</li>
         </ul>
       </article>
     </div>
@@ -379,30 +397,30 @@ section{padding:84px 0}
 <section id="doi-ngu">
   <div class="wrap">
     <div class="head rv">
-      <span class="eyebrow">03 · Đội ngũ đại diện</span>
-      <h2>Đội ngũ kết nối thương mại quốc tế</h2>
-      <p>Kết nối đối tác Bắc Âu với thị trường Việt Nam qua xúc tiến thương mại, phát triển phân phối và quan hệ hợp tác dài hạn.</p>
+      <span class="eyebrow">{{ __('03 · Đội ngũ đại diện') }}</span>
+      <h2>{{ __('Đội ngũ kết nối thương mại quốc tế') }}</h2>
+      <p>{{ __('Kết nối đối tác Bắc Âu với thị trường Việt Nam qua xúc tiến thương mại, phát triển phân phối và quan hệ hợp tác dài hạn.') }}</p>
     </div>
     <div class="team">
       <article class="person rv">
-        <img class="avatar" src="{{ asset('images/team-filip.png') }}" alt="Ông Filip Pham">
-        <div class="top"><div><h3>Ông Filip Pham</h3><p>Giám đốc Thương mại (Thụy Điển &amp; khu vực Bắc Âu)</p></div></div>
+        <img class="avatar" src="{{ asset('images/team-filip.png') }}" alt="{{ __('Ông Filip Pham') }}">
+        <div class="top"><div><h3>{{ __('Ông Filip Pham') }}</h3><p>{{ __('Giám đốc Thương mại (Thụy Điển & khu vực Bắc Âu)') }}</p></div></div>
         <div class="body">
           <ul class="checks">
-            <li><i data-lucide="check"></i>Kết nối đối tác Thụy Điển và Bắc Âu với cơ hội tại Việt Nam</li>
-            <li><i data-lucide="check"></i>Kinh nghiệm đàm phán B2B và phát triển kênh phân phối</li>
-            <li><i data-lucide="check"></i>Đồng hành xúc tiến giao thương và kết nối xuất nhập khẩu</li>
+            <li><i data-lucide="check"></i>{{ __('Kết nối đối tác Thụy Điển và Bắc Âu với cơ hội tại Việt Nam') }}</li>
+            <li><i data-lucide="check"></i>{{ __('Kinh nghiệm đàm phán B2B và phát triển kênh phân phối') }}</li>
+            <li><i data-lucide="check"></i>{{ __('Đồng hành xúc tiến giao thương và kết nối xuất nhập khẩu') }}</li>
           </ul>
         </div>
       </article>
       <article class="person two rv" style="--d:.12s">
-        <img class="avatar" src="{{ asset('images/team-sally.png') }}" alt="Bà Sally Thi Jacobsen">
-        <div class="top"><div><h3>Bà Sally Thi Jacobsen</h3><p>Giám đốc Chiến lược Thị trường &amp; Chăm sóc Khách hàng Cấp cao (Toàn cầu)</p></div></div>
+        <img class="avatar" src="{{ asset('images/team-sally.png') }}" alt="{{ __('Bà Sally Thi Jacobsen') }}">
+        <div class="top"><div><h3>{{ __('Bà Sally Thi Jacobsen') }}</h3><p>{{ __('Giám đốc Chiến lược Thị trường & Chăm sóc Khách hàng Cấp cao (Toàn cầu)') }}</p></div></div>
         <div class="body">
           <ul class="checks">
-            <li><i data-lucide="check"></i>Điều phối hoạt động và quan hệ đối tác quốc tế</li>
-            <li><i data-lucide="check"></i>Định hướng chiến lược tiếp cận và phát triển thị trường</li>
-            <li><i data-lucide="check"></i>Chăm sóc khách hàng cấp cao và đối tác dài hạn</li>
+            <li><i data-lucide="check"></i>{{ __('Điều phối hoạt động và quan hệ đối tác quốc tế') }}</li>
+            <li><i data-lucide="check"></i>{{ __('Định hướng chiến lược tiếp cận và phát triển thị trường') }}</li>
+            <li><i data-lucide="check"></i>{{ __('Chăm sóc khách hàng cấp cao và đối tác dài hạn') }}</li>
           </ul>
         </div>
       </article>
@@ -412,18 +430,18 @@ section{padding:84px 0}
 
 <section id="lien-he" class="closing">
   <div class="wrap">
-    <h2 class="rv">Cùng mở rộng cơ hội hợp tác</h2>
-    <p class="lead rv" style="--d:.08s">PRNEST sẵn sàng trao đổi về thị trường, kênh phân phối và phương án hợp tác phù hợp với mục tiêu của Quý đối tác.</p>
+    <h2 class="rv">{{ __('Cùng mở rộng cơ hội hợp tác') }}</h2>
+    <p class="lead rv" style="--d:.08s">{{ __('PRNEST sẵn sàng trao đổi về thị trường, kênh phân phối và phương án hợp tác phù hợp với mục tiêu của Quý đối tác.') }}</p>
     <div class="cgrid">
       <div class="cbox rv">
-        <strong><i data-lucide="globe"></i>Kết nối Việt Nam – Bắc Âu</strong>
-        <span>Ông Filip Pham – Giám đốc Thương mại</span>
+        <strong><i data-lucide="globe"></i>{{ __('Kết nối Việt Nam – Bắc Âu') }}</strong>
+        <span>{{ __('Ông Filip Pham – Giám đốc Thương mại') }}</span>
         <a href="tel:+84903145708"><i data-lucide="phone"></i>0903 145 708</a>
         <a href="mailto:filip.9694@gmail.com"><i data-lucide="mail"></i>filip.9694@gmail.com</a>
       </div>
       <div class="cbox rv" style="--d:.1s">
-        <strong><i data-lucide="target"></i>Chiến lược thị trường quốc tế</strong>
-        <span>Bà Sally Thi Jacobsen – Giám đốc Chiến lược Thị trường</span>
+        <strong><i data-lucide="target"></i>{{ __('Chiến lược thị trường quốc tế') }}</strong>
+        <span>{{ __('Bà Sally Thi Jacobsen – Giám đốc Chiến lược Thị trường') }}</span>
         <a href="tel:+46790144144"><i data-lucide="phone"></i>+46 790 144 144</a>
         <a href="mailto:sally.directcontact@gmail.com"><i data-lucide="mail"></i>sally.directcontact@gmail.com</a>
       </div>
@@ -443,46 +461,46 @@ section{padding:84px 0}
     <div class="pf-main">
       <div class="pf-brand rv">
         <a class="brand" href="#top"><img class="logo" src="{{ asset('images/logo-prnest.png') }}" alt="PRNEST"><span class="bname">{{ $company }}</span></a>
-        <p class="pf-desc">Cầu nối xúc tiến thương mại hai chiều Việt Nam – Bắc Âu, đồng hành từ kết nối đối tác đến phân phối và thông quan.</p>
-        <a class="btn primary pf-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ $email }}&amp;su={{ urlencode('Đề xuất hợp tác thương mại cùng PRNEST') }}" target="_blank" rel="noopener"><i data-lucide="send"></i>Gửi email hợp tác</a>
+        <p class="pf-desc">{{ __('Cầu nối xúc tiến thương mại hai chiều Việt Nam – Bắc Âu, đồng hành từ kết nối đối tác đến phân phối và thông quan.') }}</p>
+        <a class="btn primary pf-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ $email }}&amp;su={{ urlencode(__('Đề xuất hợp tác thương mại cùng PRNEST')) }}" target="_blank" rel="noopener"><i data-lucide="send"></i>{{ __('Gửi email hợp tác') }}</a>
       </div>
       <div class="rv" style="--d:.1s">
-        <h3 class="pf-col-title">Điều hướng</h3>
+        <h3 class="pf-col-title">{{ __('Điều hướng') }}</h3>
         <ul class="pf-nav">
-          <li><a href="#phap-nhan">Pháp nhân</a></li>
-          <li><a href="#nang-luc">Năng lực</a></li>
-          <li><a href="#doi-ngu">Đội ngũ</a></li>
-          <li><a href="#lien-he">Liên hệ</a></li>
+          <li><a href="#phap-nhan">{{ __('Pháp nhân') }}</a></li>
+          <li><a href="#nang-luc">{{ __('Năng lực') }}</a></li>
+          <li><a href="#doi-ngu">{{ __('Đội ngũ') }}</a></li>
+          <li><a href="#lien-he">{{ __('Liên hệ') }}</a></li>
         </ul>
       </div>
       <div class="rv" style="--d:.18s">
-        <h3 class="pf-col-title">Thông tin liên hệ</h3>
+        <h3 class="pf-col-title">{{ __('Thông tin liên hệ') }}</h3>
         <address class="pf-list">
           <a class="pf-row" href="tel:{{ str_replace(' ', '', $phone) }}">
             <span class="ico"><i data-lucide="phone"></i></span>
             <span class="pf-row-text">
-              <span class="pf-label">Điện thoại</span>
+              <span class="pf-label">{{ __('Điện thoại') }}</span>
               <span class="pf-val">{{ $phone }}</span>
             </span>
           </a>
           <a class="pf-row" href="mailto:{{ $email }}">
             <span class="ico"><i data-lucide="mail"></i></span>
             <span class="pf-row-text">
-              <span class="pf-label">Email</span>
+              <span class="pf-label">{{ __('Email') }}</span>
               <span class="pf-val">{{ $email }}</span>
             </span>
           </a>
           <div class="pf-map">
             <iframe
-              title="Bản đồ {{ $company }}"
+              title="{{ __('Bản đồ') }} {{ $company }}"
               src="https://maps.google.com/maps?q={{ urlencode($address) }}&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen>
             </iframe>
             <div class="pf-map-bar">
-              <span class="pf-map-addr" title="{{ $address }}"><i data-lucide="map-pin"></i><span>{{ $address }}</span></span>
-              <a class="pf-map-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ urlencode($address) }}" target="_blank" rel="noopener">Mở bản đồ</a>
+      <span class="pf-map-addr" title="{{ __($address) }}"><i data-lucide="map-pin"></i><span>{{ __($address) }}</span></span>
+              <a class="pf-map-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ urlencode($address) }}" target="_blank" rel="noopener">{{ __('Mở bản đồ') }}</a>
             </div>
           </div>
         </address>
@@ -490,7 +508,7 @@ section{padding:84px 0}
     </div>
     <div class="pf-bottom rv" style="--d:.24s">
       <span>© {{ date('Y') }} {{ $company }}</span>
-      <span class="pf-tax">Mã số doanh nghiệp: {{ $taxCode }}</span>
+      <span class="pf-tax">{{ __('Mã số doanh nghiệp') }}: {{ $taxCode }}</span>
     </div>
   </div>
 </footer>
@@ -503,6 +521,7 @@ var rad=Math.PI/180;
 var wrap=document.querySelector('.globe'),cv=wrap.querySelector('canvas'),ctx=cv.getContext('2d');
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,W=0,dpr=1,off={lon:0,lat:0},drag=null;
 var A={lat:16.0,lon:108.0},B={lat:59.3,lon:18.1};
+var countryLabels={vietnam:@json(__('Việt Nam')),sweden:@json(__('Thụy Điển'))};
 function vec(la,lo,r){la*=rad;lo*=rad;return[r*Math.cos(la)*Math.sin(lo),r*Math.sin(la),r*Math.cos(la)*Math.cos(lo)]}
 var rings=("68,20,6,-1,-8,-2,-b,5,7,-2,3,3,3,-3;6r,26,1,-2,-6,0,5,2;i3,2q,6,0,-1,-4,-4,-1,-3,5,2,0;jm,2q,2,-1,-3,-4,1,-1,-3,0,-2,-4,-2,-1,-6,1,1,2,7,4,3,4,2,0;jp,30,5,-4,3,1,-1,-3,-2,0,-4,-5,-1,0,1,3,-2,1,1,4,-4,6,4,-2,0,-1;ja,3s,-3,1,-3,3,6,-4;0,43,jx,-1,2,1,-jz,1,0,-1;cs,49,1,-4,-2,0,-5,-j,-3,-1,-3,1,-1,6,2,4,-1,5,1,3,6,3,3,5,2,-3;hz,48,1,-1,1,1,2,-2,2,-8,5,-3,1,-4,2,0,5,-7,1,-4,-1,-6,-5,-9,-1,-4,-7,-3,-3,1,0,1,-3,-2,-6,2,-2,4,-3,1,0,2,-2,-2,2,5,-4,-4,-3,5,-6,2,-b,-1,-4,-2,-1,-2,-7,0,-4,-2,-6,2,1,5,-4,b,1,-1,-1,2,1,-2,-1,4,1,5,0,-1,5,4,9,2,4,6,2,-1,-1,1,4,5,3,0,5,-2,2,5,4,1,-1,1,1,1,6,-2,2,0,1,-1,-3,-5,9,-5,3,5,1,8,2,0,1,-6;gx,4g,-2,0,1,1,7,2,-6,-3;gk,4k,2,-1,-5,-1,3,2;gu,4k,0,-1,-6,-1,6,2;g1,4m,5,1,9,-4,-2,-1,-c,2,-6,2,1,2,5,-2;ig,4p,-4,-2,-3,2,3,1,2,-1,1,3,2,-1,-1,-2;h9,4u,1,-2,-6,1,0,1,5,0;ii,4r,-5,4,3,-1,2,-3;hg,4y,1,-4,2,-1,2,2,4,2,c,-5,3,-3,3,-1,-1,-3,7,-6,-5,1,-4,4,-3,1,-4,-4,-7,3,-3,-1,2,2,-1,4,-9,4,-1,-1,-2,2,3,2,-3,0,-3,2,4,1,3,-1;gy,53,-3,-3,-7,0,2,-3,5,2,-4,-3,3,-7,-2,0,1,2,-2,0,-1,4,-1,-1,0,-5,-2,0,0,4,-1,1,2,7,2,2,4,-1,4,1;h5,52,-1,-4,-1,6,1,0,1,-2;fw,4o,-3,0,-4,4,-e,j,4,-1,6,-6,2,0,5,-4,-1,-1,5,-5,0,-6;gk,54,2,-2,-2,0,-4,-a,-c,2,-2,5,1,5,3,0,1,1,3,1,7,8,5,-3,-3,-5,1,-2;h1,5h,0,-3,-1,-1,0,2,-1,-1,0,-3,-3,1,-1,4,-3,-2,3,3,1,-1,3,2,0,2,2,-3;ei,5c,-1,0,-1,2,0,6,4,-5,-2,-3;gw,5l,-2,-3,-1,1,1,3,1,0,0,-1,1,1,0,-1;gl,5j,-3,-2,5,6,0,-2,-2,-2;gz,5o,1,-2,-2,1,0,-3,-1,5,2,-1;gr,61,1,0,1,-3,-2,-2,0,-3,5,-1,0,-3,-2,2,-5,1,1,1,-2,1,0,3,1,-1,0,5,2,0;5z,64,5,-1,3,-2,-4,0,-2,-2,-5,1,-1,1,4,0,-2,2,2,1;g5,61,-4,0,0,2,5,1,-1,-3;5l,6a,b,-5,-8,-1,2,1,-3,2,-7,2,-6,-1,5,2,6,0;gq,6a,-1,-2,-1,3,3,4,1,-1,-2,-4;hh,6w,-1,-2,-3,0,1,2,3,0;bx,6z,-3,-2,-1,1,4,1;bb,6z,6,0,-4,-1,-2,1,0,0;av,74,-1,-3,-5,2,0,1,6,0;ai,7a,1,-4,-1,0,-2,4,2,0;hu,72,-1,-4,-7,-1,-2,-2,-2,2,-8,-1,2,-2,-1,-3,-3,0,1,2,-2,2,6,4,6,0,2,4,2,-1,4,2,2,6,2,1,1,-3,-2,-6;i0,7g,3,1,0,-2,-3,-1,-2,-2,-3,1,-1,-2,-2,0,0,2,3,2,1,4,4,-3;6h,7l,3,0,-2,-1,-1,1;35,7p,-4,1,-5,2,-1,2,5,-1,5,-4;6w,7t,-2,-1,7,-2,-1,-1,2,0,1,-2,-1,-2,-2,1,0,2,-3,-2,-1,0,1,1,-2,0,-6,0,1,2,3,4,3,2,1,0,-1,-2;hz,7t,2,-3,-3,1,-1,-3,2,-4,-2,1,-1,-1,-1,f,2,2,2,-8;9m,7x,-6,-1,2,2,-1,2,6,2,2,-1,-3,-4;1i,86,-2,-1,-1,2,4,1,1,-1,-2,-1;9u,89,-2,-2,4,0,-2,-3,2,0,5,-6,2,-1,-1,-1,1,-1,-d,-3,-2,0,5,3,-4,1,3,1,-1,2,3,0,0,1,-4,2,0,2,-1,-1,-1,3,2,3,4,0;5a,8n,a,-4,-6,1,-5,-2,-1,1,-2,0,1,1,1,3,2,0;97,8p,0,-1,2,-2,-a,-3,-9,1,2,1,-4,1,4,1,-5,0,5,2,3,-2,c,2;0,8u,a,-4,1,-1,0,1,5,0,4,-2,-5,-1,-1,-2,-b,2,0,1,-3,0,1,-1,-1,-1,k0,0,-5,-1,4,-3,-1,-1,-b,-2,-6,-3,-3,1,-b,-1,-3,-4,2,-1,0,-3,-2,0,-1,-1,1,-1,-3,-1,-1,-3,-3,0,-1,-2,-2,-2,-3,9,1,3,2,2,3,0,a,6,2,3,-9,-4,-1,3,-6,-1,-5,-3,2,-2,-7,0,0,1,-3,0,-g,-1,-e,-9,6,-1,4,0,3,-2,0,-2,-3,-7,-4,-4,-6,-6,-3,-1,-2,1,-a,-7,4,-6,-1,-4,-5,-1,-1,4,2,1,-5,2,2,3,-2,1,-7,-2,2,3,-1,1,-7,-4,-1,-1,3,-2,7,0,0,-1,-3,-1,-4,-3,2,-1,4,-6,-1,-2,1,-1,-1,-4,-6,-7,-5,-3,-a,-3,-1,-2,-1,0,0,2,-3,0,-5,-3,-1,-2,7,-7,1,-4,-1,-4,-8,-6,0,3,-3,1,-2,3,-3,1,0,2,-2,0,-2,-9,8,-7,2,-8,-5,3,-3,7,-3,4,0,-1,1,7,-4,b,-3,-3,-3,1,1,4,-6,a,-2,0,0,-2,-7,-1,-1,-3,-9,-7,-3,-1,-1,-b,-5,-5,-8,g,-2,b,-4,-1,-3,2,1,2,-6,5,-a,-1,-8,1,-2,3,-4,-1,-6,3,-3,4,-4,0,6,-a,0,2,1,0,1,-4,4,0,5,5,1,-5,3,-1,3,-2,-4,-5,-1,-2,-4,-4,-6,-1,-1,-2,-7,-3,-a,-3,-2,9,-7,9,-1,4,-8,9,1,3,-2,-4,-3,5,6,-c,0,-2,3,-2,1,-7,4,-5,8,-7,-2,-2,4,-2,d,3,0,-3,-7,-d,-e,-d,-3,-4,0,-4,1,-1,-1,-3,3,-5,1,-7,-3,-4,-9,-7,1,-8,-6,-3,-1,-7,-8,-8,-4,-2,-7,0,-6,-2,-3,2,0,5,-6,9,-1,a,-5,8,0,4,3,b,-3,b,-6,8,2,8,-1,1,-2,3,-5,-1,-3,4,-5,-1,-8,-3,-5,1,-6,-1,-3,1,-7,5,-5,7,-3,2,-2,5,2,3,1,4,-2,8,5,9,a,7,0,5,5,3,2,4,8,-2,7,3,g,2,3,-1,-1,-6,h,-7,2,1,0,2,3,2,f,-4,4,1,6,-1,4,7,0,4,-7,-1,-a,1,-2,3,1,2,-2,1,3,2,3,0,0,1,4,0,5,2,a,-2,4,0,2,2,-a,6,5,5,-8,-2,3,-3,-5,-1,-3,2,2,1,-6,1,-3,-3,-3,-5,3,-3,-5,-2,-3,2,-3,-1,2,-1,-1,0,-3,1,3,-6,-2,1,0,-3,-1,0,-6,8,0,2,-d,8,-1,0,0,-3,c,-8,-3,1,-1,-1,1,-2,-2,-2,-1,4,-d,9,-5,-3,-7,0,0,-2,-4,-2,-3,-3,1,-2,-4,-4,-5,0,-2,-1,-2,2,-5,0,0,3,-1,0,1,5,-1,4,3,1,c,0,1,1,1,4,-7,4,0,1,6,0,-1,3,2,-1,5,1,0,2,5,1,1,3,7,1,2,1,-2,3,1,3,4,1,0,-1,1,-1,-3,-2,3,-3,3,1,3,-1,7,2,4,-1,4,1,0,5,2,1,3,-2,1,3,-2,1,b,2,-2,1,-a,-1,-3,1,0,5,8,4,-3,2,-4,-1,-2,-1,1,-1,-7,-4,-2,-2,4,-3,-4,-3,-2,-5,-6,-1,-5,8,-4,-2,-6,0,-1,7,2,1,9,4,9,7,8,4,8,0,3,2,7,0,7,-1,-3,-1,2,-1,2,1,h,-4,1,-2,-2,-1,-e,0,4,-1,0,-3,4,-1,-1,2,1,0,5,-1,2,1,-1,1,4,2,4,-1,1,2,-2,3,6,-1,1,-1,-3,0,0,-1,2,-1,e,5,2,0,-2,-2,b,2,2,-1,2,1,-2,1,1,1,g,-4,1,1,-4,2,-1,3,5,4,7,0,-1,-3,2,-2,-1,-3,2,-1,-4,-4,2,-1,5,4,-1,1,1,1,-3,1,2,2,-3,2,4,1,-1,2,2,-1,0,-2,2,-1,-1,2,3,1,8,-2,-2,4,d,1,-2,1,2,1,s,3,7,2,5,-2,8,0,6,-1,-9,-4,7,0,1,-1,4,1,f,-2,1,1,7,0,3,-1,1,-1,-1,-1,6,-2,2,2,f,-1,-2,2,3,1,i,-2,7,-2,c,0,2,-1,-1,-2,3,0,e,0,3,-2,3,1,-2,1,1,1,g,-1,-jx,-1;cq,7b,3,-2,-2,-1,-1,-2,0,-3,4,-1,6,0,0,4,-3,2,1,2,3,0,-2,2,-1,-2,-1,4,-2,0,-2,3,5,2,0,3,-8,-1,-5,-4,5,-6;4p,8u,-9,1,4,1,5,-2;0,8z,5,0,-5,-1,0,1;4z,8v,0,-2,3,2,2,-2,-1,-1,2,-2,4,4,0,2,6,-1,2,-1,-1,-2,1,-1,-4,-2,-5,0,-3,-3,-b,-6,-2,-2,-1,-4,3,0,1,-4,3,1,c,-4,5,-1,1,-3,4,-5,3,3,-3,4,7,4,-4,5,2,2,-1,5,8,0,5,-3,4,0,0,-4,4,-2,6,5,6,-7,-1,-1,9,-4,3,-2,1,-3,-9,-4,-d,0,-9,-6,5,3,7,1,2,-1,-2,-1,1,-4,6,0,2,2,1,-2,-b,-5,-1,0,0,2,3,2,-5,-1,-7,-4,1,-3,-7,-1,3,0,-4,0,-2,-4,-1,1,1,-2,-2,-3,-1,4,0,-2,-1,0,1,0,2,-5,-c,-8,3,-9,-1,-4,-2,2,-3,6,-2,2,-2,-1,-3,2,-5,0,0,-2,-2,-1,-8,1,-5,-2,-2,-2,-1,-a,3,-6,4,-3,5,1,2,2,1,3,7,1,-4,-b,8,0,3,-1,-1,-9,5,-4,4,1,5,-2,4,5,3,0,3,3,2,-1,-2,-1,1,-5,1,2,-1,2,3,1,0,1,4,-3,6,-1,6,1,-1,0,0,-1,3,-1,1,-2,3,-1,4,-4,6,0,5,-4,3,-5,-1,-3,4,0,0,-2,1,1,6,-2,1,-2,9,-1,6,-4,3,0,2,-5,-1,-3,-7,-8,-2,-a,-3,-8,-2,-2,-5,-1,-6,-3,-2,-2,-1,-5,-a,-c,-4,-1,-5,2,3,-6,-1,-2,-3,-1,-7,-1,1,-3,-1,-1,-5,0,0,-2,3,-1,-3,-2,-1,-3,-4,-1,0,-2,4,-1,-1,-2,-6,-5,2,-4,-6,-1,0,-2,-8,3,-1,8,3,3,-3,1,2,1,0,4,3,-1,1,4,-2,1,0,-3,-2,1,3,7,-1,5,4,9,3,p,-1,3,-2,2,-9,6,-8,f,-3,2,0,3,3,4,-2,1,0,2,2,4,2,1,4,5,-2,9,-3,1,-2,-2,1,-1,-2,-1,0,2,-5,1,-3,3,0,-1,-1,1,0,2,-4,5,-7,1,-7,4,-4,-1,-e,6,-4,3,0,3,-1,3,-7,5,0,2,-5,5,-4,5,-2,1,1,-4,a,-d,-1,-1,-4,3,-1,3,-5,3,2,2,-3,2,-4,7,-6,3,-8,c,1,a,-1,5,3,0,1,-2,-1,4,-9,4,-1,3,-2,1,-a,a,-q,6,-2,-1,0,-1,-7,-2,2,5,-7,-4,1,-1,-1,-2,-9,-4,-d,-3,f,6,1,3,-a,-1,0,2,-4,1,-4,3,3,3,7,2,-1,1,1,1,-8,-1,-6,2,7,2,6,-1,-b,5,a,4,b,2,14,-5,d,2,2,0,2,1,4,-2,3,1,0,-1,6,1,d,-2,2,-1,-3,-1,b,0,2,-1,2,1,-2,1,2,0,4,1,9,-3,6,1,0,1,2,0,3,-1,0,-1,4,3,-5,2,0,2,3,2,4,-1,3,-3,-2,-1,4,0;3o,92,-1,-1,7,0,2,1,4,-3,1,1,-2,2,4,0,2,-1,2,-3,7,-2,-3,-1,1,-1,-1,0,-7,0,-f,-1,-5,1,-3,2,a,1,-b,0,-1,1,5,1,-7,0,3,2,8,1;47,93,-2,-1,-3,1,5,0;5r,92,-6,-1,-3,2,6,0,3,-1;57,92,1,-1,2,2,5,1,4,-3,-1,-1,6,2,8,-3,4,0,8,-3,2,-2,-4,-1,e,-3,-4,-4,-5,3,-3,0,0,-2,5,-2,2,-2,-1,-2,-8,2,6,-3,-a,2,-8,3,-5,-1,-2,1,1,2,8,0,2,4,-c,5,-5,-1,-e,2,-2,1,2,0,-3,0,0,2,3,3,5,1,-1,-2;4f,94,6,0,-1,-2,3,-1,0,-2,-6,0,-6,2,4,0,-2,2,2,1;hz,92,-7,1,4,1,3,-2;4u,92,-5,-2,-1,3,3,1,8,0,-5,-2;3b,8z,-5,-1,-6,2,4,3,-2,2,f,-1,4,-1,-7,-2,-3,-2;4t,96,-7,0,4,1,3,-1;i2,97,-1,-1,-b,-1,-4,2,4,1,c,-1;4j,99,2,0,-1,-3,-9,1,0,2,8,0;40,98,4,0,-1,-2,-e,-1,3,1,-b,0,4,3,d,-2,-3,2,2,1,3,-2;d7,8x,-c,2,2,3,4,1,-2,1,5,1,-1,1,l,4,6,-1,-l,-4,-6,-4,0,-2,4,-2;4r,9a,6,0,5,-3,g,0,2,-1,-g,-1,-9,1,-3,3,-6,1,5,0;3k,9b,-2,-2,-c,-1,8,3,6,0;bd,9c,-8,-1,2,1,-1,1,4,0,3,-1;4o,9c,-4,0,-1,2,5,-2;4g,9d,-a,0,2,0,-3,2,b,-2;fu,9d,-b,-1,5,3,7,-2,-1,0;b1,9f,6,-1,-5,-1,-4,-3,-2,0,-4,1,1,0,-8,4,g,0;bf,9h,4,-1,-9,-1,-b,2,g,0;cu,9h,-7,-1,-5,1,c,0;fk,9e,-a,0,-8,3,a,2,8,-3,0,-2;56,9f,2,0,-a,-3,-4,1,-2,1,2,1,-7,1,4,2,4,1,b,-4;67,9m,d,-1,-b,-2,4,0,-b,-3,-c,-1,3,-1,-1,0,1,-1,-9,-3,4,0,-5,-2,-i,1,0,1,3,0,-1,2,7,-1,-6,2,6,2,-4,2,a,0,-b,0,-8,3,o,2,m,0;8i,9n,c,-2,-l,-1,h,0,2,-1,-2,-1,e,2,8,-1,-g,-3,5,0,-4,-2,0,-3,2,-1,-6,-1,3,-1,1,-2,-2,0,2,-1,-4,-1,2,0,-1,-1,-5,0,2,-3,-5,1,6,-2,0,-2,-3,0,-4,2,1,-1,-3,-2,8,0,-a,-3,-9,-1,-4,-3,-c,-2,-2,-4,-4,-2,1,-1,-2,-4,-a,2,-6,5,-5,7,2,3,3,0,1,3,-7,-1,0,3,6,-1,-9,2,3,2,-8,6,-k,1,-6,2,9,1,-d,1,g,3,0,1,-5,0,c,3,-1,1,o,1,c,-2,-5,2,7,1,x,1").split(';').map(function(s){var v=s.split(',').map(function(n){return parseInt(n,36)}),x=0,y=0,o=[],i,f;
  for(i=0;i<v.length;i+=2){x+=v[i];y+=v[i+1];o.push([x/2-180,y/2-90])}
@@ -540,7 +559,7 @@ function draw(T){
  var u=reduce?1:(T*.16)%1.3,tp=Math.min(u,1),ix=Math.round(tp*90);
  line(function(e){arc.forEach(function(p){q=pr(p);e(q,vis(q))})},1.2,'rgba(255,255,255,.28)');
  line(function(e){for(var k=0;k<=ix;k++){q=pr(arc[k]);e(q,vis(q))}},2.8,'#e08a1e');
- [[A,'Việt Nam',22],[B,'Thụy Điển',-16]].forEach(function(c,n){q=pr(vec(c[0].lat,c[0].lon,1));if(q[2]<=0)return;
+ [[A,countryLabels.vietnam,22],[B,countryLabels.sweden,-16]].forEach(function(c,n){q=pr(vec(c[0].lat,c[0].lon,1));if(q[2]<=0)return;
   var ph=reduce?0:((T*.9+n*.5)%1.6)/1.6;ctx.strokeStyle='rgba(224,138,30,'+(.7*(1-ph))+')';ctx.lineWidth=2*dpr;ctx.beginPath();ctx.arc(q[0],q[1],(5+16*ph)*dpr,0,7);ctx.stroke();
   ctx.fillStyle='#e08a1e';ctx.strokeStyle='#fff';ctx.lineWidth=2*dpr;ctx.beginPath();ctx.arc(q[0],q[1],5*dpr,0,7);ctx.fill();ctx.stroke();
   ctx.font='600 '+13*dpr+'px "Be Vietnam Pro",sans-serif';ctx.textAlign='center';ctx.lineWidth=4*dpr;ctx.strokeStyle='rgba(8,20,48,.85)';ctx.strokeText(c[1],q[0],q[1]+c[2]*dpr);ctx.fillStyle='#fff';ctx.fillText(c[1],q[0],q[1]+c[2]*dpr)});
