@@ -45,7 +45,7 @@ p{margin:0}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:210px;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 10%,transparent) 28%,color-mix(in srgb,var(--bg) 42%,transparent) 58%,color-mix(in srgb,var(--bg) 78%,transparent) 84%,var(--bg) 100%)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none}
 .bname{text-transform:uppercase;letter-spacing:.06em;font-size:14px;line-height:1.3}
-.brand span.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--amber);color:var(--navy2)}
+.brand img.logo{height:34px;width:auto;display:block;flex:none;object-fit:contain}
 .nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
 .nav ul a{display:block;padding:8px 14px;border-radius:99px;text-decoration:none;font-size:15.5px;color:#203b65;transition:background .2s,color .2s}
 .nav ul a:hover{background:rgba(18,41,79,.08);color:var(--navy2)}
@@ -56,8 +56,8 @@ p{margin:0}
 .hero .tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:6px 14px;border:1px solid rgba(18,41,79,.2);border-radius:99px;font-size:13.5px;color:#344b70}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:500;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
-.btn.primary{background:var(--amber);color:#1c1204}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(224,138,30,.7)}
+.btn.primary{background:var(--navy);color:#fff;border:1px solid rgba(18,41,79,.12);box-shadow:0 10px 24px -14px rgba(18,41,79,.55)}
+.btn.primary:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(36,87,214,.5)}
 .btn.ghost{border:1px solid rgba(18,41,79,.3);color:var(--navy2)}
 .btn.ghost:hover{background:rgba(18,41,79,.08)}
 .globe{position:relative;width:min(100%,540px);aspect-ratio:1;margin-inline:auto;cursor:grab;touch-action:pan-y}
@@ -69,7 +69,9 @@ p{margin:0}
 .facts i,.facts svg{color:var(--amber);margin-top:3px}
 
 /* sections */
-main{background:radial-gradient(900px 520px at 90% 12%,rgba(201,224,251,.55) 0%,transparent 74%),radial-gradient(760px 520px at 8% 46%,rgba(255,255,255,.78) 0%,transparent 76%),radial-gradient(1000px 480px at 80% 78%,rgba(215,231,251,.42) 0%,transparent 74%),var(--bg)}
+main{position:relative;overflow:hidden;background-color:var(--bg);background-image:radial-gradient(rgba(55,105,180,.13) 1.15px,transparent 1.15px),radial-gradient(900px 520px at 90% 12%,rgba(190,218,252,.52) 0%,transparent 74%),radial-gradient(760px 520px at 8% 46%,rgba(255,255,255,.78) 0%,transparent 76%),radial-gradient(1000px 480px at 80% 78%,rgba(196,220,248,.48) 0%,transparent 74%);background-size:28px 28px,100% 100%,100% 100%,100% 100%}
+main>section{position:relative;z-index:1}
+.main-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 section{padding:84px 0}
 #phap-nhan{position:relative;isolation:isolate;overflow:hidden;background:transparent}
 #phap-nhan .wrap{position:relative;z-index:1}
@@ -146,24 +148,36 @@ section{padding:84px 0}
 .cbox a{text-decoration:none;display:flex;gap:9px;align-items:center;width:fit-content;max-width:100%;padding:8px 10px;border-radius:9px;color:var(--ink);transition:background .2s,color .2s}
 .cbox a i,.cbox a svg{width:17px;height:17px;color:#ffb23e;flex:none}
 .cbox a:hover{background:var(--soft);color:var(--blue)}
-.pf{background:#101f42;color:#c3cde0;border-top:4px solid #e0861e;line-height:1.6;font-size:.95rem}
-.pf,.pf *,.pf *::before,.pf *::after{box-sizing:border-box}
-.pf-wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
-.pf-main{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;padding:56px 0 44px}
-.pf .pf-name{margin:0 0 12px;color:#fff;font:600 1.75rem/1.3 var(--serif)}
-.pf .pf-desc{margin:0 0 24px;max-width:42ch;color:#c3cde0}
-.pf .pf-cta{display:inline-block;padding:11px 22px;border-radius:8px;background:#e0861e;color:#101f42;font-weight:700;text-decoration:none;transition:background .2s,transform .2s}
-.pf .pf-cta:hover{background:#f29a35;transform:translateY(-1px)}
-.pf-list{margin:0;font-style:normal}
-.pf .pf-row{display:grid;grid-template-columns:20px 96px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;overflow-wrap:anywhere}
-.pf .pf-row:first-child{padding-top:0}
-.pf .pf-row:last-child{border-bottom:0}
-.pf .pf-row:hover span:last-child{color:#ffb45c;text-decoration:underline}
-.pf-row svg{width:20px;height:20px;margin-top:3px;fill:none;stroke:#e0861e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pf-label{color:#93a3c2}
-.pf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:20px 0;border-top:1px solid rgba(255,255,255,.18);font-size:.875rem;color:#c3cde0}
-.pf a:focus-visible{outline:2px solid #ffb45c;outline-offset:3px}
-@media(max-width:800px){.pf-main{grid-template-columns:1fr;gap:36px;padding:40px 0 34px}.pf .pf-row{grid-template-columns:20px 1fr;gap:8px 14px}.pf-row svg{grid-row:span 2}.pf .pf-row>span:last-child{grid-column:2}}
+/* footer */
+.pf{background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--soft) 55%,transparent) 40%,color-mix(in srgb,var(--soft) 85%,transparent) 100%);border-top:1px solid var(--line);color:var(--ink);font-size:.95rem;line-height:1.6}
+.pf-main{display:grid;grid-template-columns:1.05fr .55fr 1.4fr;gap:36px;padding:56px 0 42px;align-items:start}
+.pf-brand .brand{color:var(--ink);margin-bottom:14px}
+.pf-desc{margin:0 0 22px;max-width:38ch;color:var(--muted);font-size:.94rem}
+.pf-cta{padding:11px 20px;font-size:.94rem}
+.pf-col-title{font-family:var(--sans);font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:6px 0 16px}
+.pf-nav{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pf-nav a{display:inline-flex;align-items:center;gap:6px;padding:4px 0;color:var(--muted);text-decoration:none;font-size:.94rem;transition:color .2s,transform .2s}
+.pf-nav a:hover{color:var(--blue);transform:translateX(3px)}
+.pf-list{margin:0;font-style:normal;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pf-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--surface) 78%,transparent);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.pf-row:hover{background:var(--surface);border-color:color-mix(in srgb,var(--blue) 45%,var(--line));transform:translateY(-1px);box-shadow:0 10px 24px -18px rgba(18,41,79,.45)}
+.pf-row .ico{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--blue)}
+.pf-row:hover .ico{background:var(--blue);color:#fff}
+.pf-row-text{display:grid;gap:1px;min-width:0}
+.pf-label{font-size:12px;color:var(--muted);line-height:1.3}
+.pf-val{font-weight:500;font-size:.88rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-map{grid-column:1/-1;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:0 14px 30px -24px rgba(18,41,79,.45)}
+.pf-map iframe{display:block;width:100%;height:175px;border:0}
+.pf-map-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+.pf-map-addr{display:flex;align-items:center;gap:7px;min-width:0}
+.pf-map-addr svg{color:var(--blue);flex:none}
+.pf-map-addr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-map-link{flex:none;color:var(--blue);font-weight:500;text-decoration:none;white-space:nowrap}
+.pf-map-link:hover{text-decoration:underline}
+.pf-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:20px 0 26px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
+.pf-tax{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--surface) 72%,transparent);border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:.84rem}
+@media(max-width:900px){.pf-main{grid-template-columns:1fr;gap:32px;padding:44px 0 34px}}
+@media(max-width:560px){.pf-list{grid-template-columns:1fr}}
 
 /* motion */
 @keyframes world-map-drift{from{transform:translate(10%,3%) scale(.9)}to{transform:translate(14%,7%) scale(.94)}}
@@ -217,7 +231,7 @@ section{padding:84px 0}
   <div class="hero-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="wrap">
     <nav class="nav" aria-label="Điều hướng chính">
-      <a class="brand" href="#top"><span class="mark"><i data-lucide="network"></i></span><span class="bname">Công ty TNHH Thương mại PRNEST</span></a>
+      <a class="brand" href="#top"><img class="logo" src="{{ asset('images/logo-prnest.png') }}" alt="PRNEST"><span class="bname">Công ty TNHH Thương mại PRNEST</span></a>
       <ul>
         <li><a href="#phap-nhan">Pháp nhân</a></li>
         <li><a href="#nang-luc">Năng lực</a></li>
@@ -241,6 +255,51 @@ section{padding:84px 0}
 </header>
 
 <main>
+<svg class="main-bg" viewBox="0 0 1440 2200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="route-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2457d6" stop-opacity=".16"/>
+      <stop offset="55%" stop-color="#5b8bca" stop-opacity=".09"/>
+      <stop offset="100%" stop-color="#e08a1e" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="route-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e08a1e" stop-opacity=".14"/>
+      <stop offset="50%" stop-color="#2457d6" stop-opacity=".11"/>
+      <stop offset="100%" stop-color="#1f9d78" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <!-- Top right orbital rings (Section 01) -->
+  <g fill="none" stroke="rgba(36,87,214,.09)">
+    <circle cx="1320" cy="210" r="180" stroke-width="1"/>
+    <circle cx="1320" cy="210" r="270" stroke-width="1" stroke-dasharray="6 8"/>
+    <circle cx="1320" cy="210" r="360" stroke-width=".9"/>
+  </g>
+  <!-- Left geometric grid accent (Section 01-02) -->
+  <g fill="none" stroke="rgba(36,87,214,.08)" stroke-width="1">
+    <circle cx="95" cy="760" r="140" stroke-dasharray="5 7"/>
+    <circle cx="95" cy="760" r="220"/>
+    <path d="M-40 620 H220 M95 520 V980" stroke-opacity=".55"/>
+  </g>
+  <!-- Sweeping trade route curves -->
+  <path d="M-80 340 C 340 180, 920 480, 1520 260" fill="none" stroke="url(#route-grad-1)" stroke-width="1.6" stroke-dasharray="8 8"/>
+  <path d="M-60 980 C 420 1160, 1020 820, 1500 1040" fill="none" stroke="url(#route-grad-2)" stroke-width="1.6" stroke-dasharray="7 9"/>
+  <path d="M-60 1580 C 380 1400, 960 1720, 1520 1500" fill="none" stroke="url(#route-grad-1)" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <!-- Bottom compass & meridian arcs (Section 03 - Closing) -->
+  <g fill="none" stroke="rgba(36,87,214,.08)">
+    <circle cx="1340" cy="1760" r="210" stroke-width="1"/>
+    <circle cx="1340" cy="1760" r="310" stroke-width="1" stroke-dasharray="5 9"/>
+    <circle cx="110" cy="1980" r="170" stroke-width="1" stroke-dasharray="4 7"/>
+  </g>
+  <!-- Subtle route nodes -->
+  <g>
+    <circle cx="240" cy="265" r="4" fill="#2457d6" fill-opacity=".22"/>
+    <circle cx="1220" cy="330" r="4.5" fill="#e08a1e" fill-opacity=".28"/>
+    <circle cx="180" cy="1030" r="4.5" fill="#e08a1e" fill-opacity=".24"/>
+    <circle cx="1260" cy="965" r="4" fill="#1f9d78" fill-opacity=".24"/>
+    <circle cx="270" cy="1510" r="4" fill="#2457d6" fill-opacity=".22"/>
+    <circle cx="1190" cy="1590" r="4.5" fill="#e08a1e" fill-opacity=".26"/>
+  </g>
+</svg>
 <section id="phap-nhan">
   <div class="wrap">
     <div class="head rv">
@@ -380,34 +439,58 @@ section{padding:84px 0}
     $taxCode = '0317266785';
 @endphp
 <footer class="pf">
-  <div class="pf-wrap">
+  <div class="wrap">
     <div class="pf-main">
-      <div>
-        <h2 class="pf-name">{{ $company }}</h2>
-        <p class="pf-desc">Sẵn sàng trao đổi về thị trường, kênh phân phối và phương án hợp tác.</p>
-        <a class="pf-cta" href="mailto:{{ $email }}">Gửi email hợp tác</a>
+      <div class="pf-brand rv">
+        <a class="brand" href="#top"><img class="logo" src="{{ asset('images/logo-prnest.png') }}" alt="PRNEST"><span class="bname">{{ $company }}</span></a>
+        <p class="pf-desc">Cầu nối xúc tiến thương mại hai chiều Việt Nam – Bắc Âu, đồng hành từ kết nối đối tác đến phân phối và thông quan.</p>
+        <a class="btn primary pf-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ $email }}&amp;su={{ urlencode('Đề xuất hợp tác thương mại cùng PRNEST') }}" target="_blank" rel="noopener"><i data-lucide="send"></i>Gửi email hợp tác</a>
       </div>
-      <address class="pf-list">
-        <a class="pf-row" href="tel:{{ str_replace(' ', '', $phone) }}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-          <span class="pf-label">Điện thoại</span>
-          <span>{{ $phone }}</span>
-        </a>
-        <a class="pf-row" href="mailto:{{ $email }}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <span class="pf-label">Email</span>
-          <span>{{ $email }}</span>
-        </a>
-        <a class="pf-row" href="https://www.google.com/maps/search/?api=1&amp;query={{ urlencode($address) }}" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <span class="pf-label">Địa chỉ</span>
-          <span>{{ $address }}</span>
-        </a>
-      </address>
+      <div class="rv" style="--d:.1s">
+        <h3 class="pf-col-title">Điều hướng</h3>
+        <ul class="pf-nav">
+          <li><a href="#phap-nhan">Pháp nhân</a></li>
+          <li><a href="#nang-luc">Năng lực</a></li>
+          <li><a href="#doi-ngu">Đội ngũ</a></li>
+          <li><a href="#lien-he">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="rv" style="--d:.18s">
+        <h3 class="pf-col-title">Thông tin liên hệ</h3>
+        <address class="pf-list">
+          <a class="pf-row" href="tel:{{ str_replace(' ', '', $phone) }}">
+            <span class="ico"><i data-lucide="phone"></i></span>
+            <span class="pf-row-text">
+              <span class="pf-label">Điện thoại</span>
+              <span class="pf-val">{{ $phone }}</span>
+            </span>
+          </a>
+          <a class="pf-row" href="mailto:{{ $email }}">
+            <span class="ico"><i data-lucide="mail"></i></span>
+            <span class="pf-row-text">
+              <span class="pf-label">Email</span>
+              <span class="pf-val">{{ $email }}</span>
+            </span>
+          </a>
+          <div class="pf-map">
+            <iframe
+              title="Bản đồ {{ $company }}"
+              src="https://maps.google.com/maps?q={{ urlencode($address) }}&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+            <div class="pf-map-bar">
+              <span class="pf-map-addr" title="{{ $address }}"><i data-lucide="map-pin"></i><span>{{ $address }}</span></span>
+              <a class="pf-map-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ urlencode($address) }}" target="_blank" rel="noopener">Mở bản đồ</a>
+            </div>
+          </div>
+        </address>
+      </div>
     </div>
-    <div class="pf-bottom">
+    <div class="pf-bottom rv" style="--d:.24s">
       <span>© {{ date('Y') }} {{ $company }}</span>
-      <span>Mã số doanh nghiệp: {{ $taxCode }}</span>
+      <span class="pf-tax">Mã số doanh nghiệp: {{ $taxCode }}</span>
     </div>
   </div>
 </footer>
