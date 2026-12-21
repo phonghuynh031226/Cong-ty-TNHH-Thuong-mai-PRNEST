@@ -134,13 +134,16 @@ section{padding:84px 0}
 .closing{background:var(--navy);color:#fff;text-align:center}
 .closing h2{font-size:clamp(1.8rem,3.8vw,2.8rem);max-width:22ch;margin-inline:auto}
 .closing .lead{margin:16px auto 0;max-width:56ch;color:#cdd9f3}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:44px auto 0;max-width:860px;text-align:left}
-.cbox{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:20px;background:rgba(255,255,255,.05);display:grid;gap:8px;font-size:.95rem;color:#d8e2f8;transition:background .25s,transform .25s}
-.cbox:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
-.cbox strong{display:flex;gap:10px;align-items:center;color:#fff;font-weight:600}
-.cbox strong i,.cbox strong svg{color:var(--amber)}
-.cbox a{text-decoration:none;display:flex;gap:8px;align-items:center}
-.cbox a:hover{text-decoration:underline}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:42px auto 0;max-width:960px;text-align:left}
+.cbox{position:relative;overflow:hidden;border:1px solid rgba(186,207,240,.24);border-radius:18px;padding:26px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.045));display:grid;align-content:start;gap:12px;font-size:.95rem;color:#d8e2f8;box-shadow:0 16px 34px -28px rgba(0,0,0,.6);transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.cbox::before{content:"";position:absolute;top:0;left:26px;width:56px;height:3px;border-radius:0 0 8px 8px;background:var(--amber)}
+.cbox:hover{border-color:rgba(239,151,31,.55);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.06));transform:translateY(-3px);box-shadow:0 20px 38px -26px rgba(0,0,0,.7)}
+.cbox strong{display:flex;gap:11px;align-items:center;color:#fff;font-size:1.05rem;font-weight:600;margin-bottom:2px}
+.cbox strong i,.cbox strong svg{box-sizing:content-box;width:18px;height:18px;padding:9px;border-radius:11px;color:#ffb23e;background:rgba(231,139,22,.14);flex:none}
+.cbox>span{color:#cbd8ee;line-height:1.5}
+.cbox a{text-decoration:none;display:flex;gap:9px;align-items:center;width:fit-content;max-width:100%;padding:8px 10px;border-radius:9px;color:#f4f7ff;transition:background .2s,color .2s}
+.cbox a i,.cbox a svg{width:17px;height:17px;color:#ffb23e;flex:none}
+.cbox a:hover{background:rgba(255,255,255,.08);color:#fff}
 footer{background:var(--navy2);color:#9fb0d4;font-size:.88rem;padding:22px 0}
 footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
 .fname{font:600 1.35rem var(--serif);color:#fff;margin-bottom:14px}
@@ -321,17 +324,17 @@ footer .facts ul{padding:0 0 22px}
 
 <section id="lien-he" class="closing">
   <div class="wrap">
-    <h2 class="rv">Trân trọng cảm ơn sự quan tâm của Quý công ty</h2>
-    <p class="lead rv" style="--d:.08s">Chúng tôi rất mong có một buổi trao đổi trực tuyến ngắn để thảo luận chi tiết kế hoạch hợp tác.</p>
+    <h2 class="rv">Cùng mở rộng cơ hội hợp tác</h2>
+    <p class="lead rv" style="--d:.08s">PRNEST sẵn sàng trao đổi về thị trường, kênh phân phối và phương án hợp tác phù hợp với mục tiêu của Quý đối tác.</p>
     <div class="cgrid">
       <div class="cbox rv">
-        <strong><i data-lucide="globe"></i>Thụy Điển &amp; Bắc Âu</strong>
+        <strong><i data-lucide="globe"></i>Kết nối Việt Nam – Bắc Âu</strong>
         <span>Ông Filip Pham – Giám đốc Thương mại</span>
         <a href="tel:+84903145708"><i data-lucide="phone"></i>0903 145 708</a>
         <a href="mailto:filip.9694@gmail.com"><i data-lucide="mail"></i>filip.9694@gmail.com</a>
       </div>
       <div class="cbox rv" style="--d:.1s">
-        <strong><i data-lucide="target"></i>Chiến lược thị trường toàn cầu</strong>
+        <strong><i data-lucide="target"></i>Chiến lược thị trường quốc tế</strong>
         <span>Bà Sally Thi Jacobsen – Giám đốc Chiến lược Thị trường</span>
         <a href="tel:+46790144144"><i data-lucide="phone"></i>+46 790 144 144</a>
         <a href="mailto:sally.directcontact@gmail.com"><i data-lucide="mail"></i>sally.directcontact@gmail.com</a>
