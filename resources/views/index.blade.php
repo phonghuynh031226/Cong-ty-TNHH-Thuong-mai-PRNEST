@@ -36,7 +36,11 @@ p{margin:0}
 .hero{background:radial-gradient(720px 460px at 84% 32%,rgba(125,180,240,.25) 0%,transparent 72%),radial-gradient(520px 360px at 13% 18%,rgba(255,255,255,.68) 0%,transparent 70%),radial-gradient(660px 340px at 50% 100%,rgba(197,220,249,.42) 0%,transparent 75%),linear-gradient(135deg,#eaf4ff 0%,#c4dcf8 100%);color:var(--navy2);position:relative;overflow:hidden}
 .world-dots{position:absolute;inset:0;width:100%;height:100%;opacity:.15;transform:translate(12%,5%) scale(.9);transform-origin:center;pointer-events:none;z-index:0;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 35%,#000 58%);animation:world-map-drift 48s ease-in-out infinite alternate}
 .hero>.wrap{position:relative;z-index:1}
-.hero::before{content:"";position:absolute;right:3%;top:50%;width:min(48vw,720px);aspect-ratio:1;border:1px solid rgba(78,126,180,.12);border-radius:50%;transform:translateY(-50%);box-shadow:0 0 0 38px rgba(255,255,255,.12),0 0 0 92px rgba(93,153,213,.07);pointer-events:none;animation:hero-halo-breathe 18s ease-in-out infinite}
+.hero::before{content:"";position:absolute;right:10%;top:50%;width:min(48vw,720px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle,rgba(255,255,255,.16) 0%,rgba(142,190,239,.08) 48%,transparent 72%);pointer-events:none;animation:hero-halo-breathe 18s ease-in-out infinite}
+.hero-orbits{position:absolute;right:10%;top:50%;width:min(48vw,720px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;z-index:0}
+.hero-orbits span{position:absolute;inset:5%;border:1px solid rgba(78,126,180,.2);border-radius:50%;animation:orbit-ripple 10s ease-out infinite}
+.hero-orbits span:nth-child(2){animation-delay:-3.3s}
+.hero-orbits span:nth-child(3){animation-delay:-6.6s}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 12%,transparent) 30%,color-mix(in srgb,var(--bg) 45%,transparent) 62%,color-mix(in srgb,var(--bg) 82%,transparent) 86%,var(--bg) 100%)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none}
@@ -130,6 +134,7 @@ footer .facts ul{padding:0 0 22px}
 /* motion */
 @keyframes world-map-drift{from{transform:translate(10%,3%) scale(.9)}to{transform:translate(14%,7%) scale(.94)}}
 @keyframes hero-halo-breathe{0%,100%{opacity:.68;transform:translateY(-50%) scale(.985)}50%{opacity:1;transform:translateY(-50%) scale(1.035)}}
+@keyframes orbit-ripple{0%{transform:scale(.76);opacity:0}16%{opacity:.42}72%{opacity:.2}100%{transform:scale(1.32);opacity:0}}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 @media (max-width:900px){
@@ -161,6 +166,7 @@ footer .facts ul{padding:0 0 22px}
       <path d="M963 231 973 225 981 232 977 245 968 248Z"/>
     </g>
   </svg>
+  <div class="hero-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="wrap">
     <nav class="nav" aria-label="Điều hướng chính">
       <a class="brand" href="#top"><span class="mark"><i data-lucide="network"></i></span><span class="bname">Công ty TNHH Thương mại PRNEST</span></a>
