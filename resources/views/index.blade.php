@@ -132,6 +132,8 @@ section{padding:84px 0}
 
 /* closing */
 .closing{background:transparent;color:var(--ink);text-align:center}
+#doi-ngu{padding-bottom:32px}
+.closing{padding-top:52px}
 .closing h2{font-size:clamp(1.8rem,3.8vw,2.8rem);max-width:22ch;margin-inline:auto}
 .closing .lead{margin:16px auto 0;max-width:56ch;color:var(--muted)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:42px auto 0;max-width:960px;text-align:left}
@@ -324,6 +326,7 @@ footer .facts ul{padding:0 0 22px}
 
 <section id="lien-he" class="closing">
   <div class="wrap">
+    <span class="eyebrow rv">04 · Kết nối hợp tác</span>
     <h2 class="rv">Cùng mở rộng cơ hội hợp tác</h2>
     <p class="lead rv" style="--d:.08s">PRNEST sẵn sàng trao đổi về thị trường, kênh phân phối và phương án hợp tác phù hợp với mục tiêu của Quý đối tác.</p>
     <div class="cgrid">
