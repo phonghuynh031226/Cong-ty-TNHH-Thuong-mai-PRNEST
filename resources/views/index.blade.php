@@ -100,6 +100,8 @@ section{padding:84px 0}
 .adv p{color:var(--muted);font-size:.95rem}
 .alt{background:transparent}
 .alt .panel{background:var(--surface)}
+#doi-ngu .head{max-width:none}
+#doi-ngu .head h2{font-size:clamp(1.8rem,3.1vw,2.45rem);white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{position:relative;background:linear-gradient(150deg,#fff 0%,#f7faff 100%);border:1px solid rgba(126,158,204,.34);border-top:4px solid var(--blue);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 36px -30px rgba(18,41,79,.55);transition:transform .3s,box-shadow .3s,border-color .3s}
 .card:nth-child(1){--card-color:var(--blue)}
@@ -152,6 +154,7 @@ footer .facts ul{padding:0 0 22px}
 .js .rv.in{opacity:1;transform:none}
 @media (max-width:900px){
   .hero-grid,.split,.team,.cards{grid-template-columns:1fr}
+  #doi-ngu .head h2{white-space:normal}
   .globe{width:min(100%,420px)}
   .nav ul{display:none}
   section{padding:60px 0}
@@ -286,8 +289,8 @@ footer .facts ul{padding:0 0 22px}
   <div class="wrap">
     <div class="head rv">
       <span class="eyebrow">03 · Đội ngũ đại diện</span>
-      <h2>Đội ngũ lãnh đạo và đại diện thương mại đề xuất</h2>
-      <p>Nhân sự điều hành thị trường quốc tế chuyên trách.</p>
+      <h2>Đội ngũ kết nối thương mại quốc tế</h2>
+      <p>Kết nối đối tác Bắc Âu với thị trường Việt Nam qua xúc tiến thương mại, phát triển phân phối và quan hệ hợp tác dài hạn.</p>
     </div>
     <div class="team">
       <article class="person rv">
@@ -295,9 +298,9 @@ footer .facts ul{padding:0 0 22px}
         <div class="top"><div><h3>Ông Filip Pham</h3><p>Giám đốc Thương mại (Thụy Điển &amp; khu vực Bắc Âu)</p></div></div>
         <div class="body">
           <ul class="checks">
-            <li><i data-lucide="check"></i>Phụ trách thị trường Thụy Điển và khu vực Bắc Âu tại PRNEST</li>
-            <li><i data-lucide="check"></i>Giàu kinh nghiệm đàm phán B2B và mở rộng kênh phân phối</li>
-            <li><i data-lucide="check"></i>Trực tiếp xúc tiến thương mại và kết nối đối tác xuất nhập khẩu</li>
+            <li><i data-lucide="check"></i>Kết nối đối tác Thụy Điển và Bắc Âu với cơ hội tại Việt Nam</li>
+            <li><i data-lucide="check"></i>Kinh nghiệm đàm phán B2B và phát triển kênh phân phối</li>
+            <li><i data-lucide="check"></i>Đồng hành xúc tiến giao thương và kết nối xuất nhập khẩu</li>
           </ul>
         </div>
       </article>
@@ -306,9 +309,9 @@ footer .facts ul{padding:0 0 22px}
         <div class="top"><div><h3>Bà Sally Thi Jacobsen</h3><p>Giám đốc Chiến lược Thị trường &amp; Chăm sóc Khách hàng Cấp cao (Toàn cầu)</p></div></div>
         <div class="body">
           <ul class="checks">
-            <li><i data-lucide="check"></i>Phụ trách hoạt động toàn cầu tại PRNEST</li>
-            <li><i data-lucide="check"></i>Chịu trách nhiệm hoạch định chiến lược phát triển thị trường</li>
-            <li><i data-lucide="check"></i>Phụ trách chăm sóc khách hàng cấp cao và đối tác chiến lược</li>
+            <li><i data-lucide="check"></i>Điều phối hoạt động và quan hệ đối tác quốc tế</li>
+            <li><i data-lucide="check"></i>Định hướng chiến lược tiếp cận và phát triển thị trường</li>
+            <li><i data-lucide="check"></i>Chăm sóc khách hàng cấp cao và đối tác dài hạn</li>
           </ul>
         </div>
       </article>
