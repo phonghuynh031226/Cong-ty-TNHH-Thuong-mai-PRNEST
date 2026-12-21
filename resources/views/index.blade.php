@@ -146,13 +146,24 @@ section{padding:84px 0}
 .cbox a{text-decoration:none;display:flex;gap:9px;align-items:center;width:fit-content;max-width:100%;padding:8px 10px;border-radius:9px;color:var(--ink);transition:background .2s,color .2s}
 .cbox a i,.cbox a svg{width:17px;height:17px;color:#ffb23e;flex:none}
 .cbox a:hover{background:var(--soft);color:var(--blue)}
-footer{background:radial-gradient(720px 190px at 88% 0%,rgba(76,112,166,.2),transparent 72%),linear-gradient(145deg,#142b50 0%,#0b1932 100%);color:#c7d4ea;font-size:.9rem;padding:34px 0 22px;border-top:1px solid rgba(255,255,255,.12)}
-footer .facts ul{color:#c7d4ea}
-footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid rgba(211,225,248,.16);padding-top:18px;color:#c7d4ea}
-footer a{color:#f1f5ff;text-decoration:none;transition:color .2s}
-footer a:hover{color:#ffb23e;text-decoration:underline}
-.fname{font:600 1.35rem var(--serif);color:#fff;margin-bottom:14px}
-footer .facts ul{padding:0 0 22px}
+.pf{background:#101f42;color:#c3cde0;border-top:4px solid #e0861e;line-height:1.6;font-size:.95rem}
+.pf,.pf *,.pf *::before,.pf *::after{box-sizing:border-box}
+.pf-wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+.pf-main{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;padding:56px 0 44px}
+.pf .pf-name{margin:0 0 12px;color:#fff;font:600 1.75rem/1.3 var(--serif)}
+.pf .pf-desc{margin:0 0 24px;max-width:42ch;color:#c3cde0}
+.pf .pf-cta{display:inline-block;padding:11px 22px;border-radius:8px;background:#e0861e;color:#101f42;font-weight:700;text-decoration:none;transition:background .2s,transform .2s}
+.pf .pf-cta:hover{background:#f29a35;transform:translateY(-1px)}
+.pf-list{margin:0;font-style:normal}
+.pf .pf-row{display:grid;grid-template-columns:20px 96px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;overflow-wrap:anywhere}
+.pf .pf-row:first-child{padding-top:0}
+.pf .pf-row:last-child{border-bottom:0}
+.pf .pf-row:hover span:last-child{color:#ffb45c;text-decoration:underline}
+.pf-row svg{width:20px;height:20px;margin-top:3px;fill:none;stroke:#e0861e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pf-label{color:#93a3c2}
+.pf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:20px 0;border-top:1px solid rgba(255,255,255,.18);font-size:.875rem;color:#c3cde0}
+.pf a:focus-visible{outline:2px solid #ffb45c;outline-offset:3px}
+@media(max-width:800px){.pf-main{grid-template-columns:1fr;gap:36px;padding:40px 0 34px}.pf .pf-row{grid-template-columns:20px 1fr;gap:8px 14px}.pf-row svg{grid-row:span 2}.pf .pf-row>span:last-child{grid-column:2}}
 
 /* motion */
 @keyframes world-map-drift{from{transform:translate(10%,3%) scale(.9)}to{transform:translate(14%,7%) scale(.94)}}
@@ -348,19 +359,44 @@ footer .facts ul{padding:0 0 22px}
   </div>
 </section>
 </main>
-<footer>
-  <div class="facts" style="background:none;border:0">
-    <div class="wrap">
-      <p class="fname">Công ty TNHH Thương mại PRNEST</p>
-      <ul>
-        <li><i data-lucide="hash"></i><span>Mã số doanh nghiệp: 0317266785</span></li>
-        <li><i data-lucide="phone"></i><a href="tel:0934389416">0934 389 416</a></li>
-        <li><i data-lucide="mail"></i><a href="mailto:TMPRNEST@gmail.com">TMPRNEST@gmail.com</a></li>
-        <li><i data-lucide="map-pin"></i><span>610/60 Lê Đức Thọ, P. An Hội Đông, TP. Hồ Chí Minh</span></li>
-      </ul>
+@php
+    $company = 'Công ty TNHH Thương mại PRNEST';
+    $phone   = '0934 389 416';
+    $email   = 'TMPRNEST@gmail.com';
+    $address = '610/60 Lê Đức Thọ, P. An Hội Đông, TP. Hồ Chí Minh';
+    $taxCode = '0317266785';
+@endphp
+<footer class="pf">
+  <div class="pf-wrap">
+    <div class="pf-main">
+      <div>
+        <h2 class="pf-name">{{ $company }}</h2>
+        <p class="pf-desc">Sẵn sàng trao đổi về thị trường, kênh phân phối và phương án hợp tác.</p>
+        <a class="pf-cta" href="mailto:{{ $email }}">Gửi email hợp tác</a>
+      </div>
+      <address class="pf-list">
+        <a class="pf-row" href="tel:{{ str_replace(' ', '', $phone) }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          <span class="pf-label">Điện thoại</span>
+          <span>{{ $phone }}</span>
+        </a>
+        <a class="pf-row" href="mailto:{{ $email }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span class="pf-label">Email</span>
+          <span>{{ $email }}</span>
+        </a>
+        <a class="pf-row" href="https://www.google.com/maps/search/?api=1&amp;query={{ urlencode($address) }}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span class="pf-label">Địa chỉ</span>
+          <span>{{ $address }}</span>
+        </a>
+      </address>
+    </div>
+    <div class="pf-bottom">
+      <span>© {{ date('Y') }} {{ $company }}</span>
+      <span>Mã số doanh nghiệp: {{ $taxCode }}</span>
     </div>
   </div>
-  <div class="wrap copy"><span>© 2026 Công ty TNHH Thương mại PRNEST</span><span>Hồ sơ năng lực &amp; thư ngỏ hợp tác thương mại</span></div>
 </footer>
 
 <script>
