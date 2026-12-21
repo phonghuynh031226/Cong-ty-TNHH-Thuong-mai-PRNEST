@@ -146,11 +146,12 @@ section{padding:84px 0}
 .cbox a{text-decoration:none;display:flex;gap:9px;align-items:center;width:fit-content;max-width:100%;padding:8px 10px;border-radius:9px;color:var(--ink);transition:background .2s,color .2s}
 .cbox a i,.cbox a svg{width:17px;height:17px;color:#ffb23e;flex:none}
 .cbox a:hover{background:var(--soft);color:var(--blue)}
-footer{background:var(--bg);color:var(--muted);font-size:.88rem;padding:32px 0 22px}
-footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid rgba(20,33,61,.12);padding-top:18px}
-footer a{color:var(--ink);text-decoration:none;transition:color .2s}
-footer a:hover{color:var(--blue);text-decoration:underline}
-.fname{font:600 1.35rem var(--serif);color:var(--ink);margin-bottom:14px}
+footer{background:radial-gradient(720px 190px at 88% 0%,rgba(76,112,166,.2),transparent 72%),linear-gradient(145deg,#142b50 0%,#0b1932 100%);color:#c7d4ea;font-size:.9rem;padding:34px 0 22px;border-top:1px solid rgba(255,255,255,.12)}
+footer .facts ul{color:#c7d4ea}
+footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid rgba(211,225,248,.16);padding-top:18px;color:#c7d4ea}
+footer a{color:#f1f5ff;text-decoration:none;transition:color .2s}
+footer a:hover{color:#ffb23e;text-decoration:underline}
+.fname{font:600 1.35rem var(--serif);color:#fff;margin-bottom:14px}
 footer .facts ul{padding:0 0 22px}
 
 /* motion */
