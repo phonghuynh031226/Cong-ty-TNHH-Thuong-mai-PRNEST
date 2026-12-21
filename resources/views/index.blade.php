@@ -326,7 +326,6 @@ footer .facts ul{padding:0 0 22px}
 
 <section id="lien-he" class="closing">
   <div class="wrap">
-    <span class="eyebrow rv">04 · Kết nối hợp tác</span>
     <h2 class="rv">Cùng mở rộng cơ hội hợp tác</h2>
     <p class="lead rv" style="--d:.08s">PRNEST sẵn sàng trao đổi về thị trường, kênh phân phối và phương án hợp tác phù hợp với mục tiêu của Quý đối tác.</p>
     <div class="cgrid">
