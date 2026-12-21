@@ -70,20 +70,31 @@ p{margin:0}
 
 /* sections */
 section{padding:84px 0}
+#phap-nhan{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(680px 440px at 88% 12%,rgba(195,220,250,.6),transparent 70%),radial-gradient(480px 340px at 4% 88%,rgba(255,255,255,.85),transparent 72%),linear-gradient(145deg,#f6f9ff 0%,#eaf2fc 54%,#f3f7fc 100%)}
+#phap-nhan::before,#phap-nhan::after{content:"";position:absolute;z-index:0;border-radius:50%;pointer-events:none}
+#phap-nhan::before{width:520px;height:520px;right:-170px;top:-220px;border:1px solid rgba(73,125,185,.1);box-shadow:0 0 0 36px rgba(255,255,255,.2),0 0 0 86px rgba(102,156,216,.045)}
+#phap-nhan::after{width:280px;height:280px;left:-150px;bottom:-160px;background:radial-gradient(circle,rgba(129,177,230,.12),transparent 70%)}
+#phap-nhan .wrap{position:relative;z-index:1}
 .head{max-width:660px;margin-bottom:44px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:14px;color:#3769b4;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow::before{content:"";width:24px;height:2px;border-radius:99px;background:var(--amber)}
 .head h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
 .head p{margin-top:12px;color:var(--muted);font-size:1.05rem}
 .split{display:grid;grid-template-columns:1fr 1.15fr;gap:28px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px}
-.panel h3{font-size:1.4rem;margin-bottom:18px}
-.legal{display:grid;gap:16px}
-.legal div{display:flex;gap:14px;align-items:flex-start}
+.panel{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.97),rgba(244,248,255,.94));border:1px solid rgba(126,158,204,.28);border-radius:22px;padding:32px;box-shadow:0 22px 55px -42px rgba(18,41,79,.42);transition:transform .3s,box-shadow .3s}
+.panel::before{content:"";position:absolute;top:0;left:32px;width:62px;height:4px;border-radius:0 0 99px 99px;background:linear-gradient(90deg,var(--blue),#89b5f1)}
+.panel:hover{transform:translateY(-3px);box-shadow:0 26px 58px -38px rgba(18,41,79,.38)}
+.panel h3{font-size:1.4rem;margin-bottom:20px}
+.legal{display:grid;gap:0}
+.legal div{display:flex;gap:14px;align-items:flex-start;padding:13px 10px;border-bottom:1px solid rgba(126,158,204,.18);border-radius:12px;transition:background .2s}
+.legal div:last-child{border-bottom-color:transparent}
+.legal div:hover{background:rgba(232,240,252,.72)}
 .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--blue);flex:none;transition:transform .3s,background .3s,color .3s}
 .legal dt{font-size:13px;color:var(--muted)}
 .legal dd{margin:0;font-weight:500}
 .adv{display:grid;gap:6px}
-.adv article{display:flex;gap:16px;padding:16px 8px;border-radius:14px;transition:background .25s}
-.adv article:hover{background:var(--soft)}
+.adv article{display:flex;gap:16px;padding:16px 12px;border:1px solid transparent;border-radius:15px;background:rgba(236,243,253,.52);transition:background .25s,border-color .25s,transform .25s}
+.adv article:hover{background:#edf4ff;border-color:rgba(91,139,202,.2);transform:translateX(3px)}
 .adv article:hover .ico{background:var(--blue);color:#fff;transform:rotate(-6deg) scale(1.06)}
 .adv h4{margin:0 0 2px;font-size:1.02rem}
 .adv p{color:var(--muted);font-size:.95rem}
@@ -196,6 +207,7 @@ footer .facts ul{padding:0 0 22px}
 <section id="phap-nhan">
   <div class="wrap">
     <div class="head rv">
+      <span class="eyebrow">01 · Hồ sơ doanh nghiệp</span>
       <h2>Giới thiệu pháp nhân PRNEST</h2>
       <p>Đối tác xúc tiến thương mại và phân phối uy tín tại Việt Nam.</p>
     </div>
@@ -226,6 +238,7 @@ footer .facts ul{padding:0 0 22px}
 <section id="nang-luc" class="alt">
   <div class="wrap">
     <div class="head rv">
+      <span class="eyebrow">02 · Năng lực hợp tác</span>
       <h2>Năng lực cốt lõi và cam kết hợp tác</h2>
       <p>Giải pháp toàn diện giúp đối tác quốc tế mở rộng thị trường Việt Nam.</p>
     </div>
@@ -267,6 +280,7 @@ footer .facts ul{padding:0 0 22px}
 <section id="doi-ngu">
   <div class="wrap">
     <div class="head rv">
+      <span class="eyebrow">03 · Đội ngũ đại diện</span>
       <h2>Đội ngũ lãnh đạo và đại diện thương mại đề xuất</h2>
       <p>Nhân sự điều hành thị trường quốc tế chuyên trách.</p>
     </div>
