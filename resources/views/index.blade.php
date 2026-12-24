@@ -35,7 +35,7 @@ p{margin:0;text-wrap:pretty}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
 
 /* hero */
-.hero{background:radial-gradient(720px 460px at 84% 32%,rgba(125,180,240,.25) 0%,transparent 72%),radial-gradient(520px 360px at 13% 18%,rgba(255,255,255,.68) 0%,transparent 70%),radial-gradient(660px 340px at 50% 100%,rgba(197,220,249,.42) 0%,transparent 75%),linear-gradient(135deg,#eaf4ff 0%,#c4dcf8 100%);color:var(--navy2);position:relative;overflow:hidden}
+.hero{background-color:#d8e8f8;background-image:radial-gradient(720px 460px at 84% 32%,rgba(125,180,240,.18) 0%,transparent 72%),linear-gradient(90deg,rgba(246,249,255,.96) 0%,rgba(240,246,255,.89) 36%,rgba(225,238,253,.68) 70%,rgba(214,232,251,.56) 100%),linear-gradient(180deg,rgba(244,248,255,.18) 0%,rgba(224,238,253,.2) 68%,rgba(216,232,250,.7) 100%),url("{{ asset('images/stockholm-waterfront.jpg') }}");background-position:center,center,center,center 46%;background-size:cover,cover,cover,cover;background-repeat:no-repeat;color:var(--navy2);position:relative;overflow:hidden}
 .world-dots{position:absolute;inset:0;width:100%;height:100%;opacity:.15;transform:translate(12%,5%) scale(.9);transform-origin:center;pointer-events:none;z-index:0;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 35%,#000 58%);animation:world-map-drift 48s ease-in-out infinite alternate}
 .hero>.wrap{position:relative;z-index:1}
 .hero::before{content:"";position:absolute;right:10%;top:50%;width:min(48vw,720px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle,rgba(255,255,255,.16) 0%,rgba(142,190,239,.08) 48%,transparent 72%);pointer-events:none;animation:hero-halo-breathe 18s ease-in-out infinite}
