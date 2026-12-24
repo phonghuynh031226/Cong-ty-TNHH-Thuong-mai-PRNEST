@@ -256,11 +256,11 @@ section{padding:84px 0}
   .cbox{padding:22px 18px}
   .pf-main{grid-template-columns:minmax(0,1fr);gap:24px;padding:34px 0 24px}
   .pf-main>div:last-child{grid-column:auto}
-  .pf-map iframe{height:170px}
-  .pf-map-bar{flex-wrap:wrap;align-items:flex-start;padding:10px}
-  .pf-map-addr{flex-basis:100%;align-items:flex-start}
+  .pf-map iframe{height:190px}
+  .pf-map-bar{flex-wrap:nowrap;align-items:center;gap:8px;padding:10px}
+  .pf-map-addr{flex:1 1 auto;min-width:0;align-items:flex-start}
   .pf-map-addr span{white-space:normal;overflow-wrap:anywhere}
-  .pf-map-link{margin-left:24px}
+  .pf-map-link{margin-left:0}
   .nav{padding:16px 0;gap:10px}
   .brand{gap:8px}
   .brand img.logo{height:28px}
@@ -539,8 +539,8 @@ section{padding:84px 0}
           <div class="pf-map">
             <iframe
               title="{{ __('Bản đồ') }} {{ $company }}"
-              src="https://maps.google.com/maps?output=embed&amp;q={{ urlencode($address) }}&amp;z=16"
-              loading="lazy"
+              src="https://www.google.com/maps?q={{ urlencode($address) }}&amp;z=15&amp;output=embed"
+              loading="eager"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen>
             </iframe>
