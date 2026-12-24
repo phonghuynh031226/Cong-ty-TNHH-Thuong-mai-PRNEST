@@ -146,7 +146,7 @@ section{padding:84px 0}
 /* closing */
 .closing{background:transparent;color:var(--ink);text-align:center}
 #lien-he.closing{position:relative;isolation:isolate;overflow:hidden;background:#e8f0fa}
-.closing-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(180deg,rgba(246,249,255,.8),rgba(241,246,253,.76) 52%,rgba(246,249,255,.88)),url("{{ asset('images/ben-nha-rong.jpg') }}");background-position:center,center 52%;background-size:cover,cover;background-repeat:no-repeat}
+.closing-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(180deg,rgba(246,249,255,.8),rgba(241,246,253,.76) 52%,rgba(246,249,255,.88)),url("{{ asset('images/ben-nha-rong-user.png') }}");background-position:center,center 52%;background-size:cover,cover;background-repeat:no-repeat}
 #lien-he .wrap{position:relative;z-index:1}
 #doi-ngu{padding-bottom:32px}
 .closing{padding-top:52px}
@@ -533,7 +533,7 @@ section{padding:84px 0}
         <a href="mailto:sally.directcontact@gmail.com"><i data-lucide="mail"></i>sally.directcontact@gmail.com</a>
       </div>
     </div>
-    <p class="closing-photo-credit">{{ __('Ảnh nền Bến Nhà Rồng: Handyhuy / Wikimedia Commons · CC BY-SA 3.0') }} (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">{{ __('Giấy phép') }}</a>)</p>
+    <p class="closing-photo-credit">{{ __('Ảnh nền Bến Nhà Rồng do PRNEST cung cấp.') }}</p>
   </div>
 </section>
 </main>
