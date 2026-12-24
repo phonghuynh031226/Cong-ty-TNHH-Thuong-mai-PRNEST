@@ -35,16 +35,16 @@ p{margin:0;text-wrap:pretty}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
 
 /* hero */
-.hero{background-color:#d8e8f8;background-image:radial-gradient(720px 460px at 84% 32%,rgba(125,180,240,.18) 0%,transparent 72%),linear-gradient(90deg,rgba(246,249,255,.96) 0%,rgba(240,246,255,.89) 36%,rgba(225,238,253,.68) 70%,rgba(214,232,251,.56) 100%),linear-gradient(180deg,rgba(244,248,255,.18) 0%,rgba(224,238,253,.2) 68%,rgba(216,232,250,.7) 100%),url("{{ asset('images/stockholm-waterfront.jpg') }}");background-position:center,center,center,center 46%;background-size:cover,cover,cover,cover;background-repeat:no-repeat;color:var(--navy2);position:relative;overflow:hidden}
+.hero{background-color:#d8e8f8;background-image:radial-gradient(720px 460px at 84% 32%,rgba(125,180,240,.12) 0%,transparent 72%),linear-gradient(90deg,rgba(246,249,255,.88) 0%,rgba(240,246,255,.7) 36%,rgba(225,238,253,.38) 70%,rgba(214,232,251,.2) 100%),linear-gradient(180deg,rgba(244,248,255,.04) 0%,rgba(224,238,253,.08) 58%,rgba(216,232,250,.32) 100%),url("{{ asset('images/stockholm-waterfront.jpg') }}");background-position:center,center,center,center 46%;background-size:cover,cover,cover,cover;background-repeat:no-repeat;color:var(--navy2);position:relative;overflow:hidden}
 .world-dots{position:absolute;inset:0;width:100%;height:100%;opacity:.15;transform:translate(12%,5%) scale(.9);transform-origin:center;pointer-events:none;z-index:0;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 35%,#000 58%);animation:world-map-drift 48s ease-in-out infinite alternate}
 .hero>.wrap{position:relative;z-index:1}
-.hero::before{content:"";position:absolute;right:10%;top:50%;width:min(48vw,720px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle,rgba(255,255,255,.16) 0%,rgba(142,190,239,.08) 48%,transparent 72%);pointer-events:none;animation:hero-halo-breathe 18s ease-in-out infinite}
+.hero::before{content:"";position:absolute;right:10%;top:50%;width:min(48vw,720px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle,rgba(255,255,255,.08) 0%,rgba(142,190,239,.025) 48%,transparent 72%);pointer-events:none;animation:hero-halo-breathe 18s ease-in-out infinite}
 .hero-orbits{position:absolute;right:10%;top:50%;width:min(48vw,720px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;z-index:0}
 .hero-orbits span{position:absolute;inset:5%;border:1px solid rgba(78,126,180,.2);border-radius:50%;animation:orbit-ripple 10s ease-out infinite}
 .hero-orbits span:nth-child(2){animation-delay:-3.3s}
 .hero-orbits span:nth-child(3){animation-delay:-6.6s}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:210px;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 10%,transparent) 28%,color-mix(in srgb,var(--bg) 42%,transparent) 58%,color-mix(in srgb,var(--bg) 78%,transparent) 84%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 8%,transparent) 35%,color-mix(in srgb,var(--bg) 24%,transparent) 68%,color-mix(in srgb,var(--bg) 58%,transparent) 88%,var(--bg) 100%)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none;min-width:0}
 .bname{text-transform:uppercase;letter-spacing:.06em;font-size:14px;line-height:1.3}
 .brand img.logo{height:34px;width:auto;display:block;flex:none;object-fit:contain}
@@ -64,8 +64,8 @@ p{margin:0;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:500;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
 .btn.primary{background:var(--navy);color:#fff;border:1px solid rgba(18,41,79,.12);box-shadow:0 10px 24px -14px rgba(18,41,79,.55)}
 .btn.primary:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(36,87,214,.5)}
-.btn.ghost{border:1px solid rgba(18,41,79,.3);color:var(--navy2)}
-.btn.ghost:hover{background:rgba(18,41,79,.08)}
+.btn.ghost{border:1px solid rgba(71,85,105,.34);background:rgba(100,116,139,.12);color:#18263d;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(30,41,59,.1);backdrop-filter:blur(9px) saturate(125%);-webkit-backdrop-filter:blur(9px) saturate(125%)}
+.btn.ghost:hover{background:rgba(100,116,139,.2);border-color:rgba(51,65,85,.46)}
 .globe{position:relative;width:min(100%,540px);aspect-ratio:1;margin-inline:auto;cursor:grab;touch-action:pan-y}
 .globe:active{cursor:grabbing}
 .globe canvas{display:block;width:100%;height:100%}
@@ -561,21 +561,19 @@ function landRing(rg){var points=rg.map(pr),n=points.length,front=0,start=-1;for
 function draw(T){
  lo0=62+(reduce?0:22*Math.sin(T*.3))+off.lon;la0=30+off.lat;
  ctx.clearRect(0,0,cv.width,cv.height);
- var g=ctx.createRadialGradient(C,C,R*.95,C,C,R*1.3);g.addColorStop(0,'rgba(90,140,255,.35)');g.addColorStop(1,'rgba(90,140,255,0)');
- ctx.fillStyle=g;ctx.beginPath();ctx.arc(C,C,R*1.3,0,7);ctx.fill();
- g=ctx.createRadialGradient(C-R*.35,C-R*.4,R*.1,C,C,R);g.addColorStop(0,'#3a86e6');g.addColorStop(.55,'#145aae');g.addColorStop(1,'#071a40');
- ctx.fillStyle=g;ctx.beginPath();ctx.arc(C,C,R,0,7);ctx.fill();
- ctx.save();ctx.beginPath();ctx.arc(C,C,R,0,7);ctx.clip();var d,q;
- for(d=-60;d<=60;d+=30)line(function(e){for(var l=-180;l<=180;l+=4){q=pr(vec(d,l,1));e(q,q[2]>0)}},1,'rgba(190,215,255,.10)');
- for(d=-180;d<180;d+=30)line(function(e){for(var l=-90;l<=90;l+=4){q=pr(vec(l,d,1));e(q,q[2]>0)}},1,'rgba(157,184,242,.16)');
+ var g;
+ ctx.save();ctx.beginPath();ctx.arc(C,C,R,0,7);ctx.clip();var q;
+ g=ctx.createRadialGradient(C-R*.18,C-R*.22,R*.08,C,C,R);g.addColorStop(0,'rgba(145,190,232,.025)');g.addColorStop(.56,'rgba(111,162,213,.07)');g.addColorStop(.88,'rgba(57,105,169,.17)');g.addColorStop(1,'rgba(15,38,79,.3)');
+ ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
 
  ctx.beginPath();rings.forEach(landRing);
  g=ctx.createLinearGradient(C-R,C-R,C+R,C+R);g.addColorStop(0,'#c5def2');g.addColorStop(.5,'#83afd0');g.addColorStop(1,'#4d789e');
  ctx.fillStyle=g;ctx.fill('evenodd');ctx.strokeStyle='rgba(235,247,255,.5)';ctx.lineWidth=.8*dpr;ctx.stroke();
- g=ctx.createRadialGradient(C-R*.4,C-R*.45,R*.05,C,C,R*1.02);g.addColorStop(0,'rgba(255,255,255,.14)');g.addColorStop(.45,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(2,8,24,.6)');
- ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
- g=ctx.createRadialGradient(C,C,R*.8,C,C,R);g.addColorStop(0,'rgba(120,175,255,0)');g.addColorStop(1,'rgba(130,185,255,.5)');
- ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);ctx.restore();
+ ctx.save();ctx.beginPath();rings.forEach(landRing);ctx.clip('evenodd');
+ for(var lat=-30;lat<=60;lat+=30)line(function(e){for(var lon=-180;lon<=180;lon+=3){q=pr(vec(lat,lon,1));e(q,q[2]>0)}},.7,'rgba(246,250,255,.24)');
+ for(var lonLine=-120;lonLine<=120;lonLine+=60)line(function(e){for(var latLine=-90;latLine<=90;latLine+=3){q=pr(vec(latLine,lonLine,1));e(q,q[2]>0)}},.7,'rgba(246,250,255,.24)');
+ ctx.restore();
+ ctx.restore();
  var u=reduce?1:(T*.16)%1.3,tp=Math.min(u,1),ix=Math.round(tp*90);
  line(function(e){arc.forEach(function(p){q=pr(p);e(q,vis(q))})},1.2,'rgba(255,255,255,.28)');
  line(function(e){for(var k=0;k<=ix;k++){q=pr(arc[k]);e(q,vis(q))}},2.8,'#e08a1e');
