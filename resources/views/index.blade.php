@@ -186,6 +186,7 @@ section{padding:84px 0}
 .pf-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:20px 0 26px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
 @media(max-width:900px){.pf-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:44px 0 34px}.pf-main>div:last-child{grid-column:1/-1}}
 @media(max-width:560px){.pf-list{grid-template-columns:1fr}}
+@media(max-width:600px){.pf-nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:4px}.pf-nav a{padding:6px 0}}
 
 /* motion */
 @keyframes world-map-drift{from{transform:translate(10%,3%) scale(.9)}to{transform:translate(14%,7%) scale(.94)}}
@@ -256,11 +257,11 @@ section{padding:84px 0}
   .cbox{padding:22px 18px}
   .pf-main{grid-template-columns:minmax(0,1fr);gap:24px;padding:34px 0 24px}
   .pf-main>div:last-child{grid-column:auto}
-  .pf-map iframe{height:190px}
-  .pf-map-bar{flex-wrap:nowrap;align-items:center;gap:8px;padding:10px}
-  .pf-map-addr{flex:1 1 auto;min-width:0;align-items:flex-start}
+  .pf-map iframe{height:170px}
+  .pf-map-bar{flex-wrap:wrap;align-items:flex-start;padding:10px}
+  .pf-map-addr{flex-basis:100%;align-items:flex-start}
   .pf-map-addr span{white-space:normal;overflow-wrap:anywhere}
-  .pf-map-link{margin-left:0}
+  .pf-map-link{margin-left:24px}
   .nav{padding:16px 0;gap:10px}
   .brand{gap:8px}
   .brand img.logo{height:28px}
@@ -539,8 +540,8 @@ section{padding:84px 0}
           <div class="pf-map">
             <iframe
               title="{{ __('Bản đồ') }} {{ $company }}"
-              src="https://www.google.com/maps?q={{ urlencode($address) }}&amp;z=15&amp;output=embed"
-              loading="eager"
+              src="https://maps.google.com/maps?output=embed&amp;q={{ urlencode($address) }}&amp;z=16"
+              loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen>
             </iframe>
