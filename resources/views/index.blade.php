@@ -226,6 +226,12 @@ section{padding:84px 0}
 }
 @media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){
+  /* Keep reveal animations inside the mobile viewport; horizontal offsets
+     can push the second legal panel beyond the screen before it is revealed. */
+  .js #phap-nhan .rv,
+  .js #phap-nhan .split>.panel:nth-child(2),
+  .js #lien-he .rv{transform:translateY(22px)}
+  .js #phap-nhan .split>.panel:nth-child(2).rv.in{transform:none}
   .wrap{width:min(1120px,calc(100% - 28px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
   section{padding:48px 0}
   .head{margin-bottom:28px}
