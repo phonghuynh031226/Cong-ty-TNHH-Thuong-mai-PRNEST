@@ -422,8 +422,8 @@ section{padding:84px 0}
     </div>
     <div class="team">
       <article class="person rv">
-        <img class="avatar" src="{{ asset('images/team-filip.png') }}" alt="{{ __('Ông Filip Pham') }}">
-        <div class="top"><div><h3>{{ __('Ông Filip Pham') }}</h3><p>{{ __('Giám đốc Thương mại (Thụy Điển & khu vực Bắc Âu)') }}</p></div></div>
+        <img class="avatar" src="{{ asset('images/team-filip.png') }}" alt="{{ __('Ông Filip Tin Pham') }}">
+        <div class="top"><div><h3>{{ __('Ông Filip Tin Pham') }}</h3><p>{{ __('Giám đốc Thương mại (Thụy Điển & khu vực Bắc Âu)') }}</p></div></div>
         <div class="body">
           <ul class="checks">
             <li><i data-lucide="check"></i>{{ __('Kết nối đối tác Thụy Điển và Bắc Âu với cơ hội tại Việt Nam') }}</li>
@@ -454,7 +454,7 @@ section{padding:84px 0}
     <div class="cgrid">
       <div class="cbox rv">
         <strong><i data-lucide="globe"></i>{{ __('Kết nối Việt Nam – Bắc Âu') }}</strong>
-        <span>{{ __('Ông Filip Pham – Giám đốc Thương mại') }}</span>
+        <span>{{ __('Ông Filip Tin Pham – Giám đốc Thương mại') }}</span>
         <a href="tel:+84903145708"><i data-lucide="phone"></i>0903 145 708</a>
         <a href="mailto:filip.9694@gmail.com"><i data-lucide="mail"></i>filip.9694@gmail.com</a>
       </div>
