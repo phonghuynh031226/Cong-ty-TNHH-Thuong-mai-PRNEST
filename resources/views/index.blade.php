@@ -47,7 +47,7 @@ p{margin:0;text-wrap:pretty}
 .hero-orbits span:nth-child(2){animation-delay:-3.3s}
 .hero-orbits span:nth-child(3){animation-delay:-6.6s}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 8%,transparent) 35%,color-mix(in srgb,var(--bg) 24%,transparent) 68%,color-mix(in srgb,var(--bg) 58%,transparent) 88%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:220px;pointer-events:none;background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 8%,transparent) 35%,color-mix(in srgb,var(--bg) 24%,transparent) 68%,color-mix(in srgb,var(--bg) 58%,transparent) 88%,var(--bg) 100%)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none;min-width:0}
 .bname{text-transform:uppercase;letter-spacing:.06em;font-size:14px;line-height:1.3}
 .brand img.logo{height:34px;width:auto;display:block;flex:none;object-fit:contain}
@@ -145,8 +145,8 @@ section{padding:84px 0}
 
 /* closing */
 .closing{background:transparent;color:var(--ink);text-align:center}
-#lien-he.closing{position:relative;isolation:isolate;overflow:hidden;background:#e8f0fa}
-.closing-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(180deg,rgba(246,249,255,.48),rgba(241,246,253,.42) 52%,rgba(246,249,255,.58)),url("{{ asset('images/ben-nha-rong-user.png') }}");background-position:center,center 52%;background-size:cover,cover;background-repeat:no-repeat}
+#lien-he.closing{position:relative;isolation:isolate;overflow:hidden;background:var(--bg)}
+.closing-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(to bottom,var(--bg) 0,transparent 135px),linear-gradient(180deg,rgba(246,249,255,.48),rgba(241,246,253,.42) 52%,rgba(246,249,255,.58)),url("{{ asset('images/ben-nha-rong-user.png') }}");background-position:center,center,center 52%;background-size:cover,cover,cover;background-repeat:no-repeat}
 #lien-he .wrap{position:relative;z-index:1}
 #doi-ngu{padding-bottom:32px}
 .closing{padding-top:52px}
