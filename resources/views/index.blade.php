@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{ __('Hồ sơ năng lực & Thư ngỏ hợp tác thương mại 2026') }}</title>
+<title>{{ __('Công ty TNHH Thương mại PRNEST') }}</title>
+<meta property="og:title" content="{{ __('Công ty TNHH Thương mại PRNEST') }}">
 <meta name="claude:search" content="{{ __('Trang hồ sơ năng lực của Công ty TNHH Thương mại PRNEST, cầu nối thương mại giữa Việt Nam và Bắc Âu (Thụy Điển). Có thông tin pháp lý, năng lực xuất nhập khẩu, phân phối, đội ngũ đại diện và cách liên hệ. Giao diện xanh navy với hiệu ứng tuyến đường động. Tương tự company profile hoặc landing page doanh nghiệp.') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
