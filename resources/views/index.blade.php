@@ -143,10 +143,13 @@ section{padding:84px 0}
 
 /* closing */
 .closing{background:transparent;color:var(--ink);text-align:center}
+#lien-he.closing{background-color:#e8f0fa;background-image:linear-gradient(180deg,rgba(246,249,255,.8),rgba(241,246,253,.76) 52%,rgba(246,249,255,.88)),url("{{ asset('images/ben-nha-rong.jpg') }}");background-position:center,center 52%;background-size:cover,cover;background-repeat:no-repeat}
 #doi-ngu{padding-bottom:32px}
 .closing{padding-top:52px}
 .closing h2{font-size:clamp(1.8rem,3.8vw,2.8rem);max-width:22ch;margin-inline:auto}
 .closing .lead{margin:16px auto 0;max-width:56ch;color:var(--muted)}
+.closing-photo-credit{margin:18px auto 0;font-size:.72rem;color:var(--muted)}
+.closing-photo-credit a{color:inherit;text-underline-offset:2px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin:42px auto 0;max-width:960px;text-align:left}
 .cbox{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(145deg,var(--surface),rgba(255,255,255,.82));display:grid;align-content:start;gap:12px;font-size:.95rem;color:var(--muted);box-shadow:0 16px 36px -28px rgba(18,41,79,.32);transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
 .cbox::before{content:"";position:absolute;top:0;left:26px;width:56px;height:3px;border-radius:0 0 8px 8px;background:var(--amber)}
@@ -507,6 +510,7 @@ section{padding:84px 0}
         <a href="mailto:sally.directcontact@gmail.com"><i data-lucide="mail"></i>sally.directcontact@gmail.com</a>
       </div>
     </div>
+    <p class="closing-photo-credit">{{ __('Ảnh nền Bến Nhà Rồng: Handyhuy / Wikimedia Commons · CC BY-SA 3.0') }} (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">{{ __('Giấy phép') }}</a>)</p>
   </div>
 </section>
 </main>
