@@ -79,6 +79,7 @@ p{margin:0;text-wrap:pretty}
 
 /* sections */
 main{position:relative;overflow:hidden;background-color:var(--bg);background-image:radial-gradient(rgba(55,105,180,.13) 1.15px,transparent 1.15px),radial-gradient(900px 520px at 90% 12%,rgba(190,218,252,.52) 0%,transparent 74%),radial-gradient(760px 520px at 8% 46%,rgba(255,255,255,.78) 0%,transparent 76%),radial-gradient(1000px 480px at 80% 78%,rgba(196,220,248,.48) 0%,transparent 74%);background-size:28px 28px,100% 100%,100% 100%,100% 100%}
+main::before{content:"";position:absolute;inset:0 0 auto;height:220px;z-index:0;pointer-events:none;background:linear-gradient(to bottom,var(--bg) 0%,transparent 100%)}
 main>section{position:relative;z-index:1}
 .main-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 section{padding:84px 0}
@@ -145,8 +146,8 @@ section{padding:84px 0}
 
 /* closing */
 .closing{background:transparent;color:var(--ink);text-align:center}
-#lien-he.closing{position:relative;isolation:isolate;overflow:hidden;background:var(--bg)}
-.closing-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(to bottom,var(--bg) 0,transparent 135px),linear-gradient(180deg,rgba(246,249,255,.48),rgba(241,246,253,.42) 52%,rgba(246,249,255,.58)),url("{{ asset('images/ben-nha-rong-user.png') }}");background-position:center,center,center 52%;background-size:cover,cover,cover;background-repeat:no-repeat}
+#lien-he.closing{position:relative;isolation:isolate;overflow:hidden;background:transparent}
+.closing-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(180deg,rgba(246,249,255,.48),rgba(241,246,253,.42) 52%,rgba(246,249,255,.58)),url("{{ asset('images/ben-nha-rong-user.png') }}");background-position:center,center 52%;background-size:cover,cover;background-repeat:no-repeat;mask-image:linear-gradient(to bottom,transparent 0,#000 135px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 135px)}
 #lien-he .wrap{position:relative;z-index:1}
 #doi-ngu{padding-bottom:32px}
 .closing{padding-top:52px}
