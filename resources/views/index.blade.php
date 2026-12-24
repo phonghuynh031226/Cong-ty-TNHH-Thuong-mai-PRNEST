@@ -197,6 +197,7 @@ section{padding:84px 0}
 .js .hero .rv{transform:translateY(28px) scale(.975);transition-duration:.9s}
 .js #phap-nhan .rv{transform:translateX(-30px)}
 .js #phap-nhan .split>.panel:nth-child(2){transform:translateX(30px)}
+.js #phap-nhan .split>.panel:nth-child(2).rv.in{transform:none}
 .js #nang-luc .rv{transform:perspective(900px) rotateX(8deg) translateY(28px);transform-origin:center bottom}
 .js #nang-luc .card:nth-of-type(2){transform:perspective(900px) rotateX(8deg) translateY(36px) scale(.97)}
 .js #nang-luc .card:nth-of-type(3){transform:perspective(900px) rotateX(8deg) translateY(44px) scale(.95)}
@@ -232,7 +233,6 @@ section{padding:84px 0}
   .js #phap-nhan .rv,
   .js #phap-nhan .split>.panel:nth-child(2),
   .js #lien-he .rv{transform:translateY(22px)}
-  .js #phap-nhan .split>.panel:nth-child(2).rv.in{transform:none}
   .wrap{width:min(1120px,calc(100% - 28px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
   section{padding:48px 0}
   .head{margin-bottom:28px}
