@@ -212,7 +212,7 @@ section{padding:84px 0}
 }
 @media (max-width:1080px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .team{grid-template-columns:1fr}
+  .cards .card:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,calc((100% - 22px)/2));justify-self:center}
   .pf-main{grid-template-columns:1fr 1fr;gap:32px}
   .pf-main>div:last-child{grid-column:1/-1}
 }
@@ -225,7 +225,7 @@ section{padding:84px 0}
   .nav ul{display:none}
   section{padding:60px 0}
 }
-@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}.cards .card:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch}}
 @media (max-width:600px){
   /* Keep reveal animations inside the mobile viewport; horizontal offsets
      can push the second legal panel beyond the screen before it is revealed. */
