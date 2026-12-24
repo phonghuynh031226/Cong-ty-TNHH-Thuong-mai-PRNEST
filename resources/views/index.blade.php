@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');window.addEventListener('error',function(){document.documentElement.classList.add('motion-failed')},{once:true})</script>
 <style>
 :root{
   box-sizing:border-box;
@@ -36,7 +37,8 @@ p{margin:0;text-wrap:pretty}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
 
 /* hero */
-.hero{background-color:#d8e8f8;background-image:radial-gradient(720px 460px at 84% 32%,rgba(125,180,240,.12) 0%,transparent 72%),linear-gradient(90deg,rgba(246,249,255,.88) 0%,rgba(240,246,255,.7) 36%,rgba(225,238,253,.38) 70%,rgba(214,232,251,.2) 100%),linear-gradient(180deg,rgba(244,248,255,.04) 0%,rgba(224,238,253,.08) 58%,rgba(216,232,250,.32) 100%),url("{{ asset('images/stockholm-waterfront.jpg') }}");background-position:center,center,center,center 46%;background-size:cover,cover,cover,cover;background-repeat:no-repeat;color:var(--navy2);position:relative;overflow:hidden}
+.hero{background-color:#d8e8f8;color:var(--navy2);position:relative;overflow:hidden}
+.hero-photo{position:absolute;inset:0;z-index:0;pointer-events:none;background-color:#d8e8f8;background-image:radial-gradient(720px 460px at 84% 32%,rgba(125,180,240,.12) 0%,transparent 72%),linear-gradient(90deg,rgba(246,249,255,.88) 0%,rgba(240,246,255,.7) 36%,rgba(225,238,253,.38) 70%,rgba(214,232,251,.2) 100%),linear-gradient(180deg,rgba(244,248,255,.04) 0%,rgba(224,238,253,.08) 58%,rgba(216,232,250,.32) 100%),url("{{ asset('images/stockholm-waterfront.jpg') }}");background-position:center,center,center,center 46%;background-size:cover,cover,cover,cover;background-repeat:no-repeat}
 .world-dots{position:absolute;inset:0;width:100%;height:100%;opacity:.15;transform:translate(12%,5%) scale(.9);transform-origin:center;pointer-events:none;z-index:0;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 35%,#000 58%);animation:world-map-drift 48s ease-in-out infinite alternate}
 .hero>.wrap{position:relative;z-index:1}
 .hero::before{content:"";position:absolute;right:10%;top:50%;width:min(48vw,720px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle,rgba(255,255,255,.08) 0%,rgba(142,190,239,.025) 48%,transparent 72%);pointer-events:none;animation:hero-halo-breathe 18s ease-in-out infinite}
@@ -143,7 +145,9 @@ section{padding:84px 0}
 
 /* closing */
 .closing{background:transparent;color:var(--ink);text-align:center}
-#lien-he.closing{background-color:#e8f0fa;background-image:linear-gradient(180deg,rgba(246,249,255,.8),rgba(241,246,253,.76) 52%,rgba(246,249,255,.88)),url("{{ asset('images/ben-nha-rong.jpg') }}");background-position:center,center 52%;background-size:cover,cover;background-repeat:no-repeat}
+#lien-he.closing{position:relative;isolation:isolate;overflow:hidden;background:#e8f0fa}
+.closing-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(180deg,rgba(246,249,255,.8),rgba(241,246,253,.76) 52%,rgba(246,249,255,.88)),url("{{ asset('images/ben-nha-rong.jpg') }}");background-position:center,center 52%;background-size:cover,cover;background-repeat:no-repeat}
+#lien-he .wrap{position:relative;z-index:1}
 #doi-ngu{padding-bottom:32px}
 .closing{padding-top:52px}
 .closing h2{font-size:clamp(1.8rem,3.8vw,2.8rem);max-width:22ch;margin-inline:auto}
@@ -192,6 +196,8 @@ section{padding:84px 0}
 @media(max-width:600px){.pf-nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:4px}.pf-nav a{padding:6px 0}}
 
 /* motion */
+@keyframes loader-logo-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes loader-overlay-out{to{opacity:0;visibility:hidden}}
 @keyframes world-map-drift{from{transform:translate(10%,3%) scale(.9)}to{transform:translate(14%,7%) scale(.94)}}
 @keyframes hero-halo-breathe{0%,100%{opacity:.68;transform:translateY(-50%) scale(.985)}50%{opacity:1;transform:translateY(-50%) scale(1.035)}}
 @keyframes orbit-ripple{0%{transform:scale(.76);opacity:0}16%{opacity:.42}72%{opacity:.2}100%{transform:scale(1.32);opacity:0}}
@@ -211,6 +217,18 @@ section{padding:84px 0}
 .js #phap-nhan .rv.in,.js #nang-luc .rv.in,.js #doi-ngu .rv.in,.js #lien-he .rv.in,.js .pf .rv.in{transform:none}
 .js .pf{opacity:0;transform:translateY(26px);clip-path:inset(8% 0 0);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),clip-path .8s ease}
 .js .pf.in{opacity:1;transform:none;clip-path:inset(0)}
+.page-loader{display:none}
+.js .page-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#f6f8fc;opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
+.js .page-loader{animation:loader-overlay-out .24s ease .52s forwards}
+.page-loader img{display:block;width:clamp(72px,9vw,104px);height:auto;filter:drop-shadow(0 10px 24px rgba(18,41,79,.16));animation:loader-logo-in .42s cubic-bezier(.2,.75,.25,1) both}
+.js .page-loader.is-leaving{opacity:0;visibility:hidden}
+.js .hero-photo{opacity:0;transform:scale(1.05);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.25,1)}
+.js .hero-photo.in{opacity:1;transform:scale(1)}
+.js .closing-bg{opacity:0;transition:opacity 1s ease}
+.js .closing-bg.in{opacity:1}
+.motion-failed .rv,.motion-failed .pf{opacity:1!important;transform:none!important;clip-path:none!important}
+.motion-failed .bg-reveal{opacity:1!important;transform:none!important}
+.motion-failed .page-loader{opacity:0!important;visibility:hidden!important}
 @media (hover:none){
   .panel:hover,.card:hover,.person:hover,.cbox:hover,.pf-row:hover,.btn.primary:hover{transform:none}
 }
@@ -287,13 +305,17 @@ section{padding:84px 0}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .page-loader{display:none}
   .js .rv,.js .pf{opacity:1;transform:none;clip-path:none}
+  .js .hero-photo,.js .closing-bg{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<div class="page-loader" aria-hidden="true"><img src="{{ asset('images/logo-prnest.png') }}" alt=""></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol><symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20v3a3 3 0 0 1-5.33 1.9 3 3 0 0 1-4.67 0 3 3 0 0 1-4.67 0A3 3 0 0 1 2 10Z"/></symbol><symbol id="i-container" viewBox="0 0 24 24"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"/><path d="M10 21.9V14L2.1 9.1"/><path d="m10 14 11.9-6.9"/><path d="M14 19.8v-8.1"/><path d="M18 17.5V9.4"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol></defs></svg>
 <header class="hero" id="top">
+  <div class="hero-photo bg-reveal" aria-hidden="true"></div>
   <svg class="world-dots" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><pattern id="world-dot-pattern" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2.2" cy="2.2" r="1" fill="#386d9c"/></pattern></defs>
     <g fill="url(#world-dot-pattern)">
@@ -493,6 +515,7 @@ section{padding:84px 0}
 </section>
 
 <section id="lien-he" class="closing">
+  <div class="closing-bg bg-reveal" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="rv">{{ __('Cùng mở rộng cơ hội hợp tác') }}</h2>
     <p class="lead rv" style="--d:.08s">{{ __('PRNEST sẵn sàng trao đổi về thị trường, kênh phân phối và phương án hợp tác phù hợp với mục tiêu của Quý đối tác.') }}</p>
@@ -564,7 +587,7 @@ section{padding:84px 0}
 </footer>
 
 <script>
-document.documentElement.classList.add('js');
+(function(){var loader=document.querySelector('.page-loader');function dismiss(){if(loader)loader.classList.add('is-leaving')}window.addEventListener('load',function(){setTimeout(dismiss,180)},{once:true});setTimeout(dismiss,500)})();
 document.querySelectorAll('i[data-lucide]').forEach(function(e){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ic');s.setAttribute('aria-hidden','true');s.innerHTML='<use href="#i-'+e.getAttribute('data-lucide')+'"/>';e.replaceWith(s);});
 (function(){
 var rad=Math.PI/180;
@@ -623,7 +646,7 @@ wrap.addEventListener('pointermove',function(e){if(!drag)return;off.lon-=(e.clie
 if(!reduce)requestAnimationFrame(frame);
 })();
 (function(){
-  var els=document.querySelectorAll('.rv, .pf');
+  var els=document.querySelectorAll('.rv, .pf, .bg-reveal');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
   var io=new IntersectionObserver(function(en){
     en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
