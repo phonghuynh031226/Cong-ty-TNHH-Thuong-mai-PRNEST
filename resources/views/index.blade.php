@@ -182,7 +182,6 @@ section{padding:84px 0}
 .pf-map-link{flex:none;color:var(--blue);font-weight:500;text-decoration:none;white-space:nowrap}
 .pf-map-link:hover{text-decoration:underline}
 .pf-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:20px 0 26px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
-.pf-tax{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--surface) 72%,transparent);border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:.84rem}
 @media(max-width:900px){.pf-main{grid-template-columns:1fr;gap:32px;padding:44px 0 34px}}
 @media(max-width:560px){.pf-list{grid-template-columns:1fr}}
 
@@ -494,22 +493,8 @@ section{padding:84px 0}
         </ul>
       </div>
       <div class="rv" style="--d:.18s">
-        <h3 class="pf-col-title">{{ __('Thông tin liên hệ') }}</h3>
+        <h3 class="pf-col-title">{{ __('Địa chỉ') }}</h3>
         <address class="pf-list">
-          <a class="pf-row" href="tel:{{ str_replace(' ', '', $phone) }}">
-            <span class="ico"><i data-lucide="phone"></i></span>
-            <span class="pf-row-text">
-              <span class="pf-label">{{ __('Điện thoại') }}</span>
-              <span class="pf-val">{{ $phone }}</span>
-            </span>
-          </a>
-          <a class="pf-row" href="mailto:{{ $email }}">
-            <span class="ico"><i data-lucide="mail"></i></span>
-            <span class="pf-row-text">
-              <span class="pf-label">{{ __('Email') }}</span>
-              <span class="pf-val">{{ $email }}</span>
-            </span>
-          </a>
           <div class="pf-map">
             <iframe
               title="{{ __('Bản đồ') }} {{ $company }}"
@@ -528,7 +513,6 @@ section{padding:84px 0}
     </div>
     <div class="pf-bottom rv" style="--d:.24s">
       <span>© {{ date('Y') }} {{ $company }}</span>
-      <span class="pf-tax">{{ __('Mã số doanh nghiệp') }}: {{ $taxCode }}</span>
     </div>
   </div>
 </footer>
