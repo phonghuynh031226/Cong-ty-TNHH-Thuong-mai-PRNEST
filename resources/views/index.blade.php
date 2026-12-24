@@ -125,14 +125,13 @@ section{padding:84px 0}
 .checks li{display:flex;gap:10px;align-items:flex-start}
 .checks i,.checks svg{color:#1f9d78;margin-top:4px}
 .team{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.person{display:grid;grid-template-columns:minmax(190px,38%) minmax(0,1fr);grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(18,41,79,.42);transition:transform .3s,box-shadow .3s}
+.person{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(18,41,79,.42);transition:transform .3s,box-shadow .3s}
 .person:hover{transform:translateY(-4px);box-shadow:0 24px 46px -28px rgba(18,41,79,.4)}
-.person .top{grid-column:2;grid-row:1;display:flex;align-items:center;gap:18px;padding:26px 28px;background:linear-gradient(135deg,#1b3b70 0%,var(--navy) 100%);color:#fff}
+.person .top{grid-column:1;grid-row:1;display:flex;align-items:center;gap:18px;padding:26px 28px;background:linear-gradient(135deg,#1b3b70 0%,var(--navy) 100%);color:#fff}
 .person.two .top{background:linear-gradient(135deg,#9a5d10 0%,#7a4a0c 100%)}
-.avatar{grid-column:1;grid-row:1/3;display:block;width:100%;height:100%;min-height:320px;border-radius:0;object-fit:cover;object-position:center 36%;background:rgba(255,255,255,.14);flex:none}
 .person .top h3{font-size:1.5rem}
 .person .top p{font-size:.92rem;color:#d3def7;margin-top:4px;line-height:1.45}
-.person .body{grid-column:2;grid-row:2;padding:26px 28px}
+.person .body{grid-column:1;grid-row:2;padding:26px 28px}
 .person ul.checks{border:0;padding:0;margin:0 0 22px}
 .person ul.checks i,.person ul.checks svg{color:var(--blue)}
 .contact{display:flex;flex-wrap:wrap;gap:10px}
@@ -231,10 +230,9 @@ section{padding:84px 0}
   .hero h1 span{white-space:normal}
   .cta .btn{flex:1 1 100%;justify-content:center;min-height:46px}
   .panel,.card,.cbox{padding:22px 18px;border-radius:16px}
-  .person{grid-template-columns:1fr;grid-template-rows:240px auto auto}
-  .avatar{grid-column:1;grid-row:1;min-height:0;object-position:center 24%}
-  .person .top{grid-column:1;grid-row:2;padding:20px 18px}
-  .person .body{grid-column:1;grid-row:3;padding:20px 18px}
+  .person{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .person .top{grid-column:1;grid-row:1;padding:20px 18px}
+  .person .body{grid-column:1;grid-row:2;padding:20px 18px}
   .pf-main{grid-template-columns:1fr;gap:28px;padding:38px 0 28px}
   .pf-map iframe{height:155px}
   .pf-bottom{justify-content:center;text-align:center}
@@ -423,7 +421,6 @@ section{padding:84px 0}
     </div>
     <div class="team">
       <article class="person rv">
-        <img class="avatar" src="{{ asset('images/team-filip.png') }}" alt="{{ __('Ông Filip Tin Pham') }}">
         <div class="top"><div><h3>{{ __('Ông Filip Tin Pham') }}</h3><p>{{ __('Giám đốc Thương mại (Thụy Điển & khu vực Bắc Âu)') }}</p></div></div>
         <div class="body">
           <ul class="checks">
@@ -434,7 +431,6 @@ section{padding:84px 0}
         </div>
       </article>
       <article class="person two rv" style="--d:.12s">
-        <img class="avatar" src="{{ asset('images/team-sally.png') }}" alt="{{ __('Bà Sally Thi Jacobsen') }}">
         <div class="top"><div><h3>{{ __('Bà Sally Thi Jacobsen') }}</h3><p>{{ __('Giám đốc Chiến lược Thị trường & Chăm sóc Khách hàng Cấp cao (Toàn cầu)') }}</p></div></div>
         <div class="body">
           <ul class="checks">
