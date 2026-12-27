@@ -130,15 +130,41 @@ section{padding:84px 0}
 .checks li{display:flex;gap:10px;align-items:flex-start}
 .checks i,.checks svg{color:#1f9d78;margin-top:4px}
 .team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.person{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(18,41,79,.42);transition:transform .3s,box-shadow .3s}
-.person:hover{transform:translateY(-4px);box-shadow:0 24px 46px -28px rgba(18,41,79,.4)}
-.person .top{grid-column:1;grid-row:1;display:flex;align-items:center;gap:18px;padding:26px 28px;background:linear-gradient(135deg,#1b3b70 0%,var(--navy) 100%);color:#fff}
-.person.two .top{background:linear-gradient(135deg,#9a5d10 0%,#7a4a0c 100%)}
-.person .top h3{font-size:1.5rem}
-.person .top p{font-size:.92rem;color:#d3def7;margin-top:4px;line-height:1.45}
-.person .body{grid-column:1;grid-row:2;padding:26px 28px}
-.person ul.checks{border:0;padding:0;margin:0 0 22px}
-.person ul.checks i,.person ul.checks svg{color:var(--blue)}
+.person{position:relative;min-height:430px;isolation:isolate;overflow:hidden;border:0;border-radius:0;background:#dce6f3;box-shadow:none}
+.person-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:-2;transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.person:after{content:"";position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(180deg,transparent 0%,rgba(8,24,50,.18) 30%,rgba(8,24,50,.76) 100%)}
+.person:hover .person-photo,.person:focus-within .person-photo{transform:scale(1.035)}
+.person .top{position:absolute;left:20px;right:auto;top:18px;bottom:auto;max-width:calc(100% - 40px);padding:10px 15px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(12,31,62,.78);backdrop-filter:blur(14px);color:#fff;transition:opacity .3s;z-index:2}
+.person.two .top{background:rgba(105,60,9,.84)}
+.person .top h3{font:600 .86rem 'Be Vietnam Pro',sans-serif;letter-spacing:.01em}
+.person .top p{display:none}
+.person-reveal{position:absolute;inset:auto 0 0;z-index:3;padding:18px 22px 22px;color:var(--ink);background:rgba(248,251,255,.72);border:0;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:0;box-shadow:0 -12px 35px rgba(8,24,50,.12);transform:translateY(calc(100% - 124px));transition:transform .45s cubic-bezier(.2,.75,.25,1)}
+.person:hover .person-reveal,.person:focus-within .person-reveal,.person-reveal.is-open{transform:translateY(0)}
+.person-trigger{width:100%;display:flex;align-items:center;gap:12px;min-height:38px;padding:0;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:600 1rem 'Be Vietnam Pro',sans-serif}
+.person-trigger:after{content:none}
+.person-reveal>p{margin:8px 0 0;font-size:.9rem;line-height:1.5;color:#394b67}
+.person-reveal>.checks{opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+.person:hover .person-reveal>.checks,.person:focus-within .person-reveal>.checks,.person-reveal.is-open>.checks{opacity:1;visibility:visible}
+.person-reveal .checks{margin-top:14px;padding-top:14px}
+.person-reveal .checks i,.person-reveal .checks svg{color:var(--blue)}
+.partners{padding-top:38px}
+.partners-head{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:8px;color:var(--ink)}
+.partners-head:before,.partners-head:after{content:"";height:1px;flex:1;max-width:220px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.partners-title{font:500 1.4rem Newsreader,serif;white-space:nowrap}
+.partner-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.partner-marquee+.partner-marquee{margin-top:14px}
+.partner-track{display:flex;width:max-content;gap:14px;animation:partner-left 42s linear infinite}
+.partner-marquee.reverse .partner-track{animation-name:partner-right;animation-duration:38s}
+.partner-marquee:hover .partner-track{animation-play-state:paused}
+.partner-card{position:relative;width:270px;min-height:100px;display:flex;align-items:center;gap:15px;padding:17px 18px;overflow:hidden;border:1px solid rgba(126,158,204,.34);border-radius:16px;background:linear-gradient(145deg,#fff 0%,#f7faff 100%);box-shadow:0 14px 30px -24px rgba(18,41,79,.65);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.partner-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#1e5bdb,#63a2ff 62%,#ef982d)}
+.partner-marquee:hover .partner-card{border-color:rgba(40,94,211,.4);box-shadow:0 18px 34px -24px rgba(18,41,79,.75)}
+.partner-mark{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:15px;background:linear-gradient(145deg,#e8efff,#d9e6ff);color:#174fc4;font-size:.98rem;font-weight:700;letter-spacing:.025em;box-shadow:inset 0 0 0 1px rgba(48,95,186,.08)}
+.partner-card:nth-child(4n+2) .partner-mark{background:linear-gradient(145deg,#fff1dc,#ffe2bc);color:#b66b08}
+.partner-card strong{display:block;color:#142544;font-size:.92rem;line-height:1.35}
+.partner-card small{display:block;margin-top:5px;color:#5d6f8d;font-size:.78rem;line-height:1.4}
+@keyframes partner-left{to{transform:translateX(-50%)}}
+@keyframes partner-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .contact{display:flex;flex-wrap:wrap;gap:10px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-size:.92rem;transition:background .2s,border-color .2s}
 .chip:hover{background:var(--soft);border-color:var(--blue)}
@@ -247,6 +273,8 @@ section{padding:84px 0}
   section{padding:60px 0}
 }
 @media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}.cards .card:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch}}
+@media(max-width:700px){.person{min-height:390px}.person .top{left:14px;right:auto;top:14px;bottom:auto;padding:10px 14px}.person-reveal{padding:17px 16px 20px}.person-reveal.is-open{transform:translateY(0)}.partners{padding-top:22px}.partners-title{font-size:1.2rem}.partner-card{width:244px;min-height:92px;padding:14px}.partner-mark{flex-basis:48px;height:48px;font-size:.9rem}.partner-track{animation-duration:42s}.partner-marquee.reverse .partner-track{animation-duration:46s}}
+@media(prefers-reduced-motion:reduce){.partner-track{animation:none!important;transform:none!important}.person-photo,.person-reveal,.person .top{transition:none!important}}
 @media (max-width:600px){
   /* Keep reveal animations inside the mobile viewport; horizontal offsets
      can push the second legal panel beyond the screen before it is revealed. */
@@ -486,12 +514,15 @@ section{padding:84px 0}
     <div class="head rv">
       <span class="eyebrow">{{ __('03 · Đội ngũ đại diện') }}</span>
       <h2>{{ __('Đội ngũ kết nối thương mại quốc tế') }}</h2>
-      <p>{{ __('Kết nối đối tác Bắc Âu với thị trường Việt Nam qua xúc tiến thương mại, phát triển phân phối và quan hệ hợp tác dài hạn.') }}</p>
+      <p>{{ __('Đội ngũ tại Việt Nam và đại diện tại Thụy Điển cùng kết nối đối tác, phát triển phân phối và hỗ trợ hợp tác hai chiều.') }}</p>
     </div>
     <div class="team">
       <article class="person rv">
-        <div class="top"><div><h3>{{ __('Ông Filip Tin Pham') }}</h3><p>{{ __('Giám đốc Thương mại (Thụy Điển & khu vực Bắc Âu)') }}</p></div></div>
-        <div class="body">
+        <img class="person-photo" src="{{ asset('images/team-vietnam-demo.jpg') }}" alt="{{ __('Ảnh nhóm nhân sự và đại diện tại Việt Nam') }}" loading="lazy">
+        <div class="top"><h3>{{ __('Đội ngũ Việt Nam') }}</h3><p>{{ __('Nhân sự và đại diện thương mại tại Việt Nam') }}</p></div>
+        <div class="person-reveal">
+          <button class="person-trigger" type="button" aria-expanded="false"><span>{{ __('Ông Filip Tin Pham') }}</span></button>
+          <p>{{ __('Giám đốc Thương mại (Thụy Điển & khu vực Bắc Âu)') }}</p>
           <ul class="checks">
             <li><i data-lucide="check"></i>{{ __('Kết nối đối tác Thụy Điển và Bắc Âu với cơ hội tại Việt Nam') }}</li>
             <li><i data-lucide="check"></i>{{ __('Kinh nghiệm đàm phán B2B và phát triển kênh phân phối') }}</li>
@@ -500,8 +531,11 @@ section{padding:84px 0}
         </div>
       </article>
       <article class="person two rv" style="--d:.12s">
-        <div class="top"><div><h3>{{ __('Bà Sally Thi Jacobsen') }}</h3><p>{{ __('Giám đốc Chiến lược Thị trường & Chăm sóc Khách hàng Cấp cao (Toàn cầu)') }}</p></div></div>
-        <div class="body">
+        <img class="person-photo" src="{{ asset('images/team-sweden-demo.png') }}" alt="{{ __('Ảnh nhóm nhân sự và đại diện tại Thụy Điển') }}" loading="lazy">
+        <div class="top"><h3>{{ __('Đại diện tại Thụy Điển') }}</h3><p>{{ __('Nhân sự và đại diện thương mại tại Bắc Âu') }}</p></div>
+        <div class="person-reveal">
+          <button class="person-trigger" type="button" aria-expanded="false"><span>{{ __('Bà Sally Thi Jacobsen') }}</span></button>
+          <p>{{ __('Giám đốc Chiến lược Thị trường & Chăm sóc Khách hàng Cấp cao (Toàn cầu)') }}</p>
           <ul class="checks">
             <li><i data-lucide="check"></i>{{ __('Điều phối hoạt động và quan hệ đối tác quốc tế') }}</li>
             <li><i data-lucide="check"></i>{{ __('Định hướng chiến lược tiếp cận và phát triển thị trường') }}</li>
@@ -509,6 +543,37 @@ section{padding:84px 0}
           </ul>
         </div>
       </article>
+    </div>
+    <div class="partners rv" aria-label="{{ __('Doanh nghiệp kết nối') }}">
+      <div class="partners-head"><span class="partners-title">{{ __('Doanh nghiệp kết nối') }}</span></div>
+      @php
+        $partnerRows = [
+          [
+            ['A', __('Công ty A'), __('Việt Nam · Phân phối & bán lẻ')],
+            ['B', __('Tập đoàn B'), __('Thụy Điển · Thương mại Bắc Âu')],
+            ['C', __('Công ty C'), __('Việt Nam – Bắc Âu · Xuất nhập khẩu')],
+            ['D', __('Tập đoàn D'), __('Kết nối quốc tế · Logistics')],
+          ],
+          [
+            ['C', __('Công ty C'), __('Việt Nam – Bắc Âu · Xuất nhập khẩu')],
+            ['D', __('Tập đoàn D'), __('Kết nối quốc tế · Logistics')],
+            ['A', __('Công ty A'), __('Việt Nam · Phân phối & bán lẻ')],
+            ['B', __('Tập đoàn B'), __('Thụy Điển · Thương mại Bắc Âu')],
+          ],
+        ];
+      @endphp
+      @foreach ($partnerRows as $rowIndex => $partnerItems)
+        @php
+          $reverse = $rowIndex === 1;
+        @endphp
+        <div class="partner-marquee {{ $reverse ? 'reverse' : '' }}" role="region" aria-label="{{ $reverse ? __('Hàng doanh nghiệp thứ hai') : __('Hàng doanh nghiệp thứ nhất') }}">
+          <div class="partner-track">
+            @foreach (array_merge($partnerItems, $partnerItems) as $partner)
+              <article class="partner-card"><span class="partner-mark">{{ $partner[0] }}</span><span><strong>{{ $partner[1] }}</strong><small>{{ $partner[2] }}</small></span></article>
+            @endforeach
+          </div>
+        </div>
+      @endforeach
     </div>
   </div>
 </section>
@@ -586,6 +651,7 @@ section{padding:84px 0}
 
 <script>
 (function(){var loader=document.querySelector('.page-loader');function dismiss(){if(loader)loader.classList.add('is-leaving')}window.addEventListener('load',function(){setTimeout(dismiss,180)},{once:true});setTimeout(dismiss,500)})();
+document.querySelectorAll('.person-trigger').forEach(function(button){button.addEventListener('click',function(){var panel=button.closest('.person-reveal');var opened=panel.classList.toggle('is-open');button.setAttribute('aria-expanded',String(opened));});});
 document.querySelectorAll('i[data-lucide]').forEach(function(e){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ic');s.setAttribute('aria-hidden','true');s.innerHTML='<use href="#i-'+e.getAttribute('data-lucide')+'"/>';e.replaceWith(s);});
 (function(){
 var rad=Math.PI/180;
