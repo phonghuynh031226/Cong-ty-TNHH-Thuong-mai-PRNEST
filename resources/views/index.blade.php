@@ -60,7 +60,7 @@ p{margin:0;text-wrap:pretty}
 .lang-switch a[aria-current="page"]{background:var(--navy);color:#fff}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:center;padding:36px 0 120px}
 .hero h1{font-size:clamp(2.1rem,4.4vw,3.7rem);letter-spacing:-.01em}
-.hero h1 span{display:block;white-space:nowrap}
+.hero h1 span{display:block;white-space:normal;text-wrap:balance}
 .hero .lead{margin-top:22px;color:#344b70;font-size:1.1rem;max-width:46ch}
 .hero .tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:6px 14px;border:1px solid rgba(18,41,79,.2);border-radius:99px;font-size:13.5px;color:#344b70}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -231,7 +231,7 @@ section{padding:84px 0}
 .pf-map-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
 .pf-map-addr{display:flex;align-items:center;gap:7px;min-width:0;flex:1 1 180px}
 .pf-map-addr svg{color:var(--blue);flex:none}
-.pf-map-addr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-map-addr span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 .pf-map-link{flex:none;color:var(--blue);font-weight:500;text-decoration:none;white-space:nowrap}
 .pf-map-link:hover{text-decoration:underline}
 .pf-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:20px 0 26px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
