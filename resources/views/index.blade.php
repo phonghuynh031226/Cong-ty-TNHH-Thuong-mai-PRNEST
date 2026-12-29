@@ -130,7 +130,7 @@ section{padding:84px 0}
 .checks li{display:flex;gap:10px;align-items:flex-start}
 .checks i,.checks svg{color:#1f9d78;margin-top:4px}
 .team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.person{position:relative;min-height:430px;isolation:isolate;overflow:hidden;border:0;border-radius:0;background:#dce6f3;box-shadow:none}
+.person{position:relative;min-height:380px;isolation:isolate;overflow:hidden;border:0;border-radius:0;background:#dce6f3;box-shadow:none}
 .person-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:-2;transition:transform .75s cubic-bezier(.2,.7,.2,1)}
 .person:after{content:"";position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(180deg,transparent 0%,rgba(8,24,50,.18) 30%,rgba(8,24,50,.76) 100%)}
 .person:hover .person-photo,.person:focus-within .person-photo{transform:scale(1.035)}
@@ -147,10 +147,25 @@ section{padding:84px 0}
 .person:hover .person-reveal>.checks,.person:focus-within .person-reveal>.checks,.person-reveal.is-open>.checks{opacity:1;visibility:visible}
 .person-reveal .checks{margin-top:14px;padding-top:14px}
 .person-reveal .checks i,.person-reveal .checks svg{color:var(--blue)}
+.team-gallery{margin-top:24px;padding:18px 20px 20px;border:1px solid rgba(126,158,204,.24);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(239,246,255,.56))}
+.team-gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.team-gallery-heading h3{margin:0;color:var(--ink);font:600 1.2rem Newsreader,serif}
+.team-gallery-heading p{margin:4px 0 0;color:var(--muted);font-size:.84rem}
+.team-gallery-controls{display:flex;gap:8px;flex:none}
+.team-gallery-controls button{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(126,158,204,.36);border-radius:50%;background:#fff;color:#18345e;cursor:pointer;transition:background .2s,transform .2s}
+.team-gallery-controls button:hover{background:#eaf1ff;transform:translateY(-1px)}
+.team-gallery-controls button span{font-size:1.2rem;line-height:1}
+.team-gallery-viewport{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain}
+.team-gallery-viewport::-webkit-scrollbar{display:none}
+.team-gallery-viewport figure{position:relative;flex:0 0 calc((100% - 28px)/3);min-width:0;aspect-ratio:16/9;margin:0;overflow:hidden;border-radius:13px;background:#dce5ef;scroll-snap-align:start}
+.team-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.team-gallery figure:hover img{transform:scale(1.035)}
+.team-gallery figcaption{position:absolute;inset:auto 0 0;padding:30px 13px 11px;background:linear-gradient(transparent,rgba(9,24,47,.78));color:#fff;font-size:.82rem;font-weight:600}
 .partners{padding-top:38px}
 .partners-head{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:8px;color:var(--ink)}
 .partners-head:before,.partners-head:after{content:"";height:1px;flex:1;max-width:220px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
 .partners-title{font:500 1.4rem Newsreader,serif;white-space:nowrap}
+.partners-subtitle{margin:0 0 18px;text-align:center;color:#596b88;font-size:.9rem}
 .partner-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
 .partner-marquee+.partner-marquee{margin-top:14px}
 .partner-track{display:flex;width:max-content;gap:14px;animation:partner-left 42s linear infinite}
@@ -159,8 +174,12 @@ section{padding:84px 0}
 .partner-card{position:relative;width:270px;min-height:100px;display:flex;align-items:center;gap:15px;padding:17px 18px;overflow:hidden;border:1px solid rgba(126,158,204,.34);border-radius:16px;background:linear-gradient(145deg,#fff 0%,#f7faff 100%);box-shadow:0 14px 30px -24px rgba(18,41,79,.65);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
 .partner-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#1e5bdb,#63a2ff 62%,#ef982d)}
 .partner-marquee:hover .partner-card{border-color:rgba(40,94,211,.4);box-shadow:0 18px 34px -24px rgba(18,41,79,.75)}
-.partner-mark{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:15px;background:linear-gradient(145deg,#e8efff,#d9e6ff);color:#174fc4;font-size:.98rem;font-weight:700;letter-spacing:.025em;box-shadow:inset 0 0 0 1px rgba(48,95,186,.08)}
-.partner-card:nth-child(4n+2) .partner-mark{background:linear-gradient(145deg,#fff1dc,#ffe2bc);color:#b66b08}
+.partner-mark{display:grid;place-items:center;flex:0 0 54px;height:54px;overflow:hidden;border-radius:15px;background:#fff;color:#174fc4;font-size:.98rem;font-weight:700;letter-spacing:.025em;box-shadow:inset 0 0 0 1px rgba(48,95,186,.12)}
+.partner-mark img{display:block;width:100%;height:100%;padding:5px;object-fit:contain}
+.partner-mark.logo-apoteket img{padding:0;object-fit:cover;object-position:left center;transform:scale(1.28);transform-origin:left center}
+.partner-mark.logo-willys img{padding:8px}
+.partner-mark.logo-hm img{padding:6px}
+.partner-card:nth-child(4n+2) .partner-mark:not(:has(img)){background:linear-gradient(145deg,#fff1dc,#ffe2bc);color:#b66b08}
 .partner-card strong{display:block;color:#142544;font-size:.92rem;line-height:1.35}
 .partner-card small{display:block;margin-top:5px;color:#5d6f8d;font-size:.78rem;line-height:1.4}
 @keyframes partner-left{to{transform:translateX(-50%)}}
@@ -274,7 +293,9 @@ section{padding:84px 0}
 }
 @media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}.cards .card:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch}}
 @media(max-width:700px){.person{min-height:390px}.person .top{left:14px;right:auto;top:14px;bottom:auto;padding:10px 14px}.person-reveal{padding:17px 16px 20px}.person-reveal.is-open{transform:translateY(0)}.partners{padding-top:22px}.partners-title{font-size:1.2rem}.partner-card{width:244px;min-height:92px;padding:14px}.partner-mark{flex-basis:48px;height:48px;font-size:.9rem}.partner-track{animation-duration:42s}.partner-marquee.reverse .partner-track{animation-duration:46s}}
-@media(prefers-reduced-motion:reduce){.partner-track{animation:none!important;transform:none!important}.person-photo,.person-reveal,.person .top{transition:none!important}}
+@media(max-width:900px){.team-gallery-viewport figure{flex-basis:calc((100% - 14px)/2)}}
+@media(max-width:520px){.team-gallery{padding:14px 12px;border-radius:14px}.team-gallery-heading{margin-bottom:10px}.team-gallery-heading h3{font-size:1.08rem}.team-gallery-heading p{font-size:.76rem}.team-gallery-controls button{width:34px;height:34px}.team-gallery-viewport{gap:10px}.team-gallery-viewport figure{flex-basis:84%;aspect-ratio:4/3}.team-gallery figcaption{font-size:.8rem;padding:28px 12px 10px}}
+@media(prefers-reduced-motion:reduce){.partner-track{animation:none!important;transform:none!important}.person-photo,.person-reveal,.person .top,.team-gallery img{transition:none!important}.team-gallery-viewport{scroll-behavior:auto!important}}
 @media (max-width:600px){
   /* Keep reveal animations inside the mobile viewport; horizontal offsets
      can push the second legal panel beyond the screen before it is revealed. */
@@ -518,7 +539,7 @@ section{padding:84px 0}
     </div>
     <div class="team">
       <article class="person rv">
-        <img class="person-photo" src="{{ asset('images/team-vietnam-demo.jpg') }}" alt="{{ __('Ảnh nhóm nhân sự và đại diện tại Việt Nam') }}" loading="lazy">
+        <img class="person-photo" src="{{ asset('images/team-gathering.jpg') }}" alt="{{ __('Ảnh tập thể đội ngũ tại Việt Nam') }}" loading="lazy">
         <div class="top"><h3>{{ __('Đội ngũ Việt Nam') }}</h3><p>{{ __('Nhân sự và đại diện thương mại tại Việt Nam') }}</p></div>
         <div class="person-reveal">
           <button class="person-trigger" type="button" aria-expanded="false"><span>{{ __('Ông Filip Tin Pham') }}</span></button>
@@ -531,7 +552,7 @@ section{padding:84px 0}
         </div>
       </article>
       <article class="person two rv" style="--d:.12s">
-        <img class="person-photo" src="{{ asset('images/team-sweden-demo.png') }}" alt="{{ __('Ảnh nhóm nhân sự và đại diện tại Thụy Điển') }}" loading="lazy">
+        <img class="person-photo" src="{{ asset('images/team-meeting-international.jpg') }}" alt="{{ __('Ảnh tập thể có thành viên quốc tế') }}" loading="lazy">
         <div class="top"><h3>{{ __('Đại diện tại Thụy Điển') }}</h3><p>{{ __('Nhân sự và đại diện thương mại tại Bắc Âu') }}</p></div>
         <div class="person-reveal">
           <button class="person-trigger" type="button" aria-expanded="false"><span>{{ __('Bà Sally Thi Jacobsen') }}</span></button>
@@ -544,21 +565,34 @@ section{padding:84px 0}
         </div>
       </article>
     </div>
-    <div class="partners rv" aria-label="{{ __('Doanh nghiệp kết nối') }}">
-      <div class="partners-head"><span class="partners-title">{{ __('Doanh nghiệp kết nối') }}</span></div>
+    <div class="team-gallery rv" aria-label="{{ __('Hình ảnh tập thể đội ngũ') }}">
+      <div class="team-gallery-heading">
+        <div><h3>{{ __('Khoảnh khắc kết nối đội ngũ') }}</h3><p>{{ __('Đội ngũ Việt Nam và các thành viên quốc tế') }}</p></div>
+        <div class="team-gallery-controls"><button type="button" data-gallery-step="-1" aria-label="{{ __('Xem ảnh trước') }}"><span aria-hidden="true">←</span></button><button type="button" data-gallery-step="1" aria-label="{{ __('Xem ảnh tiếp theo') }}"><span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="team-gallery-viewport">
+        <figure><img src="{{ asset('images/team-celebration.jpg') }}" alt="{{ __('Ảnh tập thể đội ngũ trong buổi gặp mặt') }}" loading="lazy"><figcaption>{{ __('Gặp gỡ và kết nối đội ngũ') }}</figcaption></figure>
+        <figure><img src="{{ asset('images/team-outdoor.jpg') }}" alt="{{ __('Ảnh tập thể đội ngũ tại sự kiện') }}" loading="lazy"><figcaption>{{ __('Đội ngũ tại sự kiện') }}</figcaption></figure>
+        <figure><img src="{{ asset('images/team-dinner.jpg') }}" alt="{{ __('Ảnh tập thể đội ngũ trong buổi gặp mặt') }}" loading="lazy"><figcaption>{{ __('Gắn kết đội ngũ') }}</figcaption></figure>
+        <figure><img src="{{ asset('images/team-international-event.jpg') }}" alt="{{ __('Ảnh tập thể đội ngũ Việt Nam và thành viên quốc tế tại sự kiện') }}" loading="lazy"><figcaption>{{ __('Đội ngũ Việt Nam và thành viên quốc tế') }}</figcaption></figure>
+      </div>
+    </div>
+    <div class="partners rv" aria-label="{{ __('Doanh nghiệp PRNEST đã phân phối') }}">
+      <div class="partners-head"><span class="partners-title">{{ __('Doanh nghiệp PRNEST đã phân phối') }}</span></div>
+      <p class="partners-subtitle">{{ __('PRNEST bán hàng và phân phối cho các doanh nghiệp') }}</p>
       @php
         $partnerRows = [
           [
-            ['A', __('Công ty A'), __('Việt Nam · Phân phối & bán lẻ')],
-            ['B', __('Tập đoàn B'), __('Thụy Điển · Thương mại Bắc Âu')],
-            ['C', __('Công ty C'), __('Việt Nam – Bắc Âu · Xuất nhập khẩu')],
-            ['D', __('Tập đoàn D'), __('Kết nối quốc tế · Logistics')],
+            ['A', 'Apoteket', __('Bán hàng & phân phối'), 'images/logo-apoteket.png'],
+            ['SEVN', 'SEVN', __('Bán hàng & phân phối'), null],
+            ['HM', 'HM', __('Bán hàng & phân phối'), 'images/logo-hm.png'],
+            ['W', 'Willys', __('Bán hàng & phân phối'), 'images/logo-willys.png'],
           ],
           [
-            ['C', __('Công ty C'), __('Việt Nam – Bắc Âu · Xuất nhập khẩu')],
-            ['D', __('Tập đoàn D'), __('Kết nối quốc tế · Logistics')],
-            ['A', __('Công ty A'), __('Việt Nam · Phân phối & bán lẻ')],
-            ['B', __('Tập đoàn B'), __('Thụy Điển · Thương mại Bắc Âu')],
+            ['W', 'Willys', __('Bán hàng & phân phối'), 'images/logo-willys.png'],
+            ['HM', 'HM', __('Bán hàng & phân phối'), 'images/logo-hm.png'],
+            ['SEVN', 'SEVN', __('Bán hàng & phân phối'), null],
+            ['A', 'Apoteket', __('Bán hàng & phân phối'), 'images/logo-apoteket.png'],
           ],
         ];
       @endphp
@@ -569,7 +603,7 @@ section{padding:84px 0}
         <div class="partner-marquee {{ $reverse ? 'reverse' : '' }}" role="region" aria-label="{{ $reverse ? __('Hàng doanh nghiệp thứ hai') : __('Hàng doanh nghiệp thứ nhất') }}">
           <div class="partner-track">
             @foreach (array_merge($partnerItems, $partnerItems) as $partner)
-              <article class="partner-card"><span class="partner-mark">{{ $partner[0] }}</span><span><strong>{{ $partner[1] }}</strong><small>{{ $partner[2] }}</small></span></article>
+              <article class="partner-card"><span class="partner-mark {{ $partner[3] ? 'logo-' . strtolower($partner[1]) : '' }}">@if ($partner[3])<img src="{{ asset($partner[3]) }}" alt="Logo {{ $partner[1] }}" loading="lazy">@else{{ $partner[0] }}@endif</span><span><strong>{{ $partner[1] }}</strong><small>{{ $partner[2] }}</small></span></article>
             @endforeach
           </div>
         </div>
@@ -652,6 +686,7 @@ section{padding:84px 0}
 <script>
 (function(){var loader=document.querySelector('.page-loader');function dismiss(){if(loader)loader.classList.add('is-leaving')}window.addEventListener('load',function(){setTimeout(dismiss,180)},{once:true});setTimeout(dismiss,500)})();
 document.querySelectorAll('.person-trigger').forEach(function(button){button.addEventListener('click',function(){var panel=button.closest('.person-reveal');var opened=panel.classList.toggle('is-open');button.setAttribute('aria-expanded',String(opened));});});
+document.querySelectorAll('.team-gallery').forEach(function(gallery){var viewport=gallery.querySelector('.team-gallery-viewport');var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;var timer=null;function amount(){var card=viewport.querySelector('figure');return card?card.getBoundingClientRect().width+(parseFloat(getComputedStyle(viewport).gap)||0):viewport.clientWidth*.8;}function step(){var atEnd=viewport.scrollLeft+viewport.clientWidth>=viewport.scrollWidth-3;viewport.scrollTo({left:atEnd?0:viewport.scrollLeft+amount(),behavior:'smooth'});}function stop(){if(timer){clearInterval(timer);timer=null;}}function start(){if(!reduce&&!timer&&!document.hidden)timer=setInterval(step,4200);}gallery.addEventListener('mouseenter',stop);gallery.addEventListener('mouseleave',start);gallery.addEventListener('focusin',stop);gallery.addEventListener('focusout',function(e){if(!gallery.contains(e.relatedTarget))start();});gallery.addEventListener('pointerdown',stop);gallery.addEventListener('pointerup',start);document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});gallery.querySelectorAll('[data-gallery-step]').forEach(function(button){button.addEventListener('click',function(){viewport.scrollBy({left:amount()*Number(button.dataset.galleryStep),behavior:reduce?'auto':'smooth'});stop();start();});});start();});
 document.querySelectorAll('i[data-lucide]').forEach(function(e){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ic');s.setAttribute('aria-hidden','true');s.innerHTML='<use href="#i-'+e.getAttribute('data-lucide')+'"/>';e.replaceWith(s);});
 (function(){
 var rad=Math.PI/180;
