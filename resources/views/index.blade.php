@@ -182,6 +182,20 @@ section{padding:84px 0}
 .partner-card:nth-child(4n+2) .partner-mark:not(:has(img)){background:linear-gradient(145deg,#fff1dc,#ffe2bc);color:#b66b08}
 .partner-card strong{display:block;color:#142544;font-size:.92rem;line-height:1.35}
 .partner-card small{display:block;margin-top:5px;color:#5d6f8d;font-size:.78rem;line-height:1.4}
+#doi-ngu .person .top{background:rgba(54,157,218,.92);border-color:rgba(255,255,255,.62);box-shadow:0 8px 24px rgba(20,85,130,.2)}
+#doi-ngu .person.two .top{background:rgba(246,194,74,.96);color:#173257;border-color:rgba(255,255,255,.72);box-shadow:0 8px 24px rgba(130,91,16,.18)}
+#doi-ngu .person-reveal{background:rgba(220,241,255,.8);box-shadow:0 -12px 35px rgba(18,81,125,.13)}
+#doi-ngu .person.two .person-reveal{background:rgba(255,247,222,.8);box-shadow:0 -12px 35px rgba(122,88,21,.13)}
+#doi-ngu .person-reveal .checks{border-top-color:rgba(63,151,202,.24)}
+#doi-ngu .person-reveal .checks i,#doi-ngu .person-reveal .checks svg{color:#258fc7}
+#doi-ngu .person.two .person-reveal .checks{border-top-color:rgba(202,151,44,.28)}
+#doi-ngu .person.two .person-reveal .checks i,#doi-ngu .person.two .person-reveal .checks svg{color:#c78b17}
+#doi-ngu .team-gallery{border-color:rgba(69,165,216,.32);background:linear-gradient(135deg,rgba(226,244,255,.82),rgba(255,248,226,.72))}
+#doi-ngu .team-gallery-controls button{border-color:rgba(69,165,216,.4);color:#206b9d}
+#doi-ngu .team-gallery-controls button:hover{background:#e6f5ff}
+#doi-ngu .partners-head:before,#doi-ngu .partners-head:after{background:linear-gradient(90deg,transparent,rgba(73,169,218,.52),rgba(242,187,63,.62),transparent)}
+#doi-ngu .partner-card{border-color:rgba(85,158,205,.38)}
+#doi-ngu .partner-card:before{background:linear-gradient(90deg,#55b4e3 0%,#8bd2f1 56%,#f3bd4c 100%)}
 @keyframes partner-left{to{transform:translateX(-50%)}}
 @keyframes partner-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .contact{display:flex;flex-wrap:wrap;gap:10px}
